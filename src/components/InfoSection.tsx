@@ -175,7 +175,7 @@ const faqItems = [
   },
   {
     question: 'Do you offer cuts / curly cuts?',
-    answer: 'Not currently — will be offering in early 2027.',
+    answer: 'Yes. A curly cut is part of the New Client and Returning Client Curly Experience, and returning clients can book a Dry Cut for a quick refresh.',
   },
   {
     question: 'Do you offer locs, sew-ins, or wig installs?',
@@ -198,8 +198,8 @@ const faqItems = [
     ),
   },
   {
-    question: 'Is hair included in your extended length services?',
-    answer: 'Yes, only synthetic hair — not human hair.',
+    question: 'Do you add extension or braiding hair?',
+    answer: 'No, I only work with your natural hair.',
   },
 ];
 
@@ -295,18 +295,13 @@ export function InfoSection() {
                 Please <span className="font-medium text-[#332f2c]">do not bring children</span> to the salon unless they have a scheduled appointment and are receiving the service.
               </RequirementBullet>
               <RequirementBullet>
-                All appointments include prep work — wash, blow dry, and detangle. If your hair is matted or knotted, you'll need to book a{' '}
-                <span className="font-medium text-[#332f2c]">detangle consultation</span> as a separate appointment.
+                What's included (wash, treatment, blow-dry) depends on the service. You'll see it on your appointment card when you book above.
               </RequirementBullet>
               <RequirementBullet>
-                Please come with your hair <span className="font-medium text-[#332f2c]">mostly detangled</span>. 15 minutes of detangling is included in the service. If it takes longer, it becomes a separate detangle appointment. Arriving with severely tangled hair will require rescheduling with a 50% charge.
+                Please come with your hair <span className="font-medium text-[#332f2c]">mostly detangled</span> (dry and detangled for curly services). 15 minutes of detangling is included in the service. Arriving with severely tangled hair will require rescheduling with a 50% charge.
               </RequirementBullet>
               <RequirementBullet>
                 Arrive with your hair in its <span className="font-medium text-[#332f2c]">natural state</span> — down, bun, ponytail, or 3-strand braid. No other styles (cornrows, twists, singles, etc.).
-              </RequirementBullet>
-              <RequirementBullet>
-                If you struggle with severe scalp build-up, please book a{' '}
-                <span className="font-medium text-[#332f2c]">deep wash</span> to ensure a clean scalp and quality results.
               </RequirementBullet>
               <RequirementBullet>
                 Please complete the <span className="font-medium text-[#332f2c]">form + waiver</span> after booking. All appointments remain pending until the form is reviewed and accepted.

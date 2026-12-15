@@ -9,7 +9,8 @@ interface Review {
   rating: number;
   text: string;
   serviceTag: string;
-  target: ServiceTargetSelection;
+  /** Where "Book this look" goes. Left out for services she no longer offers. */
+  target?: ServiceTargetSelection;
 }
 
 const reviews: Review[] = [
@@ -18,98 +19,95 @@ const reviews: Review[] = [
     rating: 5,
     text: "I came to Marissa wanting a full transformation to bring my curls back to life. I was honestly so nervous but also really excited, and she completely exceeded my expectations. Not only did she fully deliver on my hair, but she also took the time to educate me on how to care for my curls and keep them healthy. I left feeling so much more confident and empowered. Marissa truly knows what she's doing, and I couldn't recommend her enough!",
     serviceTag: 'Curl Transformation',
-    target: { categoryId: 'curls-silk-press', styleId: 'curly-styling', variationId: 'curl-transformation' },
+    target: { path: 'curls' },
   },
   {
     name: 'Kyree Thames',
     rating: 5,
     text: "Best of the best with braids! I always enjoy my time with Marissa. Even while braiding my hair, she manages to heal and transform it, leaving it looking amazing every single time!",
     serviceTag: 'Straight Back Cornrows',
-    target: { categoryId: 'cornrows', styleId: 'straight-back', variationId: 'sb-6' },
+    target: { path: 'braids', braidType: 'cornrows', cornrowStyle: 'full', count: '6' },
   },
   {
     name: 'Mikyla Ruiz',
     rating: 5,
     text: "The silk press came out perfect on my hair. She used great products, would definitely recommend and will be going back in the future!",
     serviceTag: 'Classic Silk Press',
-    target: { categoryId: 'curls-silk-press', styleId: 'silk-press-style', variationId: 'silk-press' },
+    target: { path: 'silk' },
   },
   {
     name: 'Natalie Kiyah',
     rating: 5,
     text: "Wow! My son got his hair braided by her for Kindergarten and she was super patient with him and the braids are FANTASTIC. Will return & highly recommend.",
     serviceTag: "Men's & Kids Cornrows",
-    target: { categoryId: 'cornrows', styleId: 'straight-back', variationId: 'sb-4' },
+    target: { path: 'braids', braidType: 'cornrows', cornrowStyle: 'full', count: '4' },
   },
   {
     name: 'Jennifer Tikhomirov',
     rating: 5,
     text: "Received a scalp treatment from Marissa, she was amazing, friendly, and kind. My hair had never felt better, it was so soft after. I loved everything about it, and it was very relaxing. Definitely recommend, and will be coming back!!!",
     serviceTag: 'Scalp Detox & Treatment',
-    target: { categoryId: 'treatments-consultations', styleId: 'scalp-conditioning', variationId: 'full-scalp-treatment' },
   },
   {
     name: 'Taysha',
     rating: 5,
     text: "Marissa is the best! I always love my hair. She provides such a clean, professional, and welcoming space!",
     serviceTag: 'Boho Cornrows',
-    target: { categoryId: 'cornrows', styleId: 'boho-cornrows', variationId: 'boho-8' },
+    target: { path: 'braids', braidType: 'cornrows' },
   },
   {
     name: 'Kim',
     rating: 5,
     text: "Marissa is amazing!!!! She is so nice, walks you through everything, the products to use, she is so patient and kind and you can tell she really loves what she is doing. My son got a curl transformation and she helped us know what we need to keep this look long term and how to care for his hair and so much more. If I could give her 10 stars I would. I definitely recommend her!!!!!",
     serviceTag: 'Curl Transformation & Care',
-    target: { categoryId: 'curls-silk-press', styleId: 'curly-styling', variationId: 'curl-transformation' },
+    target: { path: 'curls' },
   },
   {
     name: 'Joel Shungu',
     rating: 5,
     text: "Marissa was incredible. She creates a space for you to be comfortable. You're not just getting your hair done, you're getting an experience.\n\n10/10 recommend!",
     serviceTag: 'Straight Back Cornrows',
-    target: { categoryId: 'cornrows', styleId: 'straight-back', variationId: 'sb-8' },
+    target: { path: 'braids', braidType: 'cornrows', cornrowStyle: 'full', count: '8' },
   },
   {
     name: 'Benay Tatom',
     rating: 5,
     text: "Had a great time! Scalp Treatment was a 10/10",
     serviceTag: 'Scalp Detox Treatment',
-    target: { categoryId: 'treatments-consultations', styleId: 'scalp-conditioning', variationId: 'full-scalp-treatment' },
   },
   {
     name: 'Ashley',
     rating: 5,
     text: "Marissa is the best!! Loved her!!! Best decision, trusting her with my curls!! 💖",
     serviceTag: 'Curl Definition & Hydration',
-    target: { categoryId: 'curls-silk-press', styleId: 'curly-styling', variationId: 'curl-transformation' },
+    target: { path: 'curls' },
   },
   {
     name: 'Nikieta',
     rating: 5,
     text: "Highly recommend Marissa is amazing and it's easy to see she cares about her clients and the work she does.",
     serviceTag: 'Straight Back Cornrows',
-    target: { categoryId: 'cornrows', styleId: 'straight-back', variationId: 'sb-6' },
+    target: { path: 'braids', braidType: 'cornrows', cornrowStyle: 'full', count: '6' },
   },
   {
     name: 'Azan',
     rating: 5,
     text: "Loved the full experience as a first timer! Clean studio, super gentle hands, and flawless results.",
     serviceTag: 'Straight Back Cornrows',
-    target: { categoryId: 'cornrows', styleId: 'straight-back', variationId: 'sb-10' },
+    target: { path: 'braids', braidType: 'cornrows', cornrowStyle: 'full' },
   },
   {
     name: 'Josh',
     rating: 5,
     text: "Great service and product! Clean lines, painless braiding, and great conversation.",
     serviceTag: "Men's Box Braids",
-    target: { categoryId: 'mens-styles', styleId: 'mens-box-braids', variationId: 'mens-box-medium' },
   },
   {
     name: 'Vianey Campos',
     rating: 5,
     text: "I really loved and enjoy her job! The best braiding specialist in the valley.",
     serviceTag: 'Boho Cornrows',
-    target: { categoryId: 'cornrows', styleId: 'boho-cornrows', variationId: 'boho-6' },
+    target: { path: 'braids', braidType: 'cornrows' },
   },
 ];
 
@@ -321,8 +319,9 @@ export function ReviewsSection({ onSelectService }: ReviewsSectionProps) {
                 {/* Top service badge & rating */}
                 <div className="flex flex-col sm:flex-row items-center gap-3 mb-4">
                   <Stars count={review.rating} />
+                  {review.target ? (
                   <button
-                    onClick={() => handleBookThisStyle(review.target)}
+                    onClick={() => handleBookThisStyle(review.target!)}
                     className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#8c7768]/15 hover:bg-[#8c7768] text-[#8c7768] hover:text-white rounded-full text-[10px] uppercase tracking-wider font-semibold transition-all group active:scale-95"
                     title={`Click to view & book ${review.serviceTag}`}
                   >
@@ -330,6 +329,12 @@ export function ReviewsSection({ onSelectService }: ReviewsSectionProps) {
                     <span>Style: {review.serviceTag}</span>
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                   </button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#8c7768]/10 text-[#8c7768] rounded-full text-[10px] uppercase tracking-wider font-semibold">
+                      <Sparkles className="w-3 h-3" />
+                      <span>{review.serviceTag}</span>
+                    </span>
+                  )}
                 </div>
 
                 {/* Review text */}
@@ -353,13 +358,15 @@ export function ReviewsSection({ onSelectService }: ReviewsSectionProps) {
                     </div>
                   </div>
 
+                  {review.target && (
                   <button
-                    onClick={() => handleBookThisStyle(review.target)}
+                    onClick={() => handleBookThisStyle(review.target!)}
                     className="px-4 py-2 bg-[#332f2c] hover:bg-[#8c7768] text-[#f5efe9] text-[10px] font-semibold uppercase tracking-[0.15em] rounded-full transition-all active:scale-95 flex items-center gap-1.5 shadow-sm"
                   >
                     <span>Book This Look</span>
                     <ArrowRight className="w-3 h-3" />
                   </button>
+                  )}
                 </div>
               </motion.div>
             </AnimatePresence>

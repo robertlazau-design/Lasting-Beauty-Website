@@ -21,7 +21,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-[#a3968e] font-light mb-4">
-              Specializing in braids, protective styles, and deep conditioning treatments — serving ages 5 and up in Happy Valley, OR.
+              Specializing in braids, curls and silk presses — serving ages 5 and up in Happy Valley, OR.
             </p>
 
             {/* Studio Address */}
