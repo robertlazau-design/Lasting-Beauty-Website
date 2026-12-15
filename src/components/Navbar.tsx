@@ -56,7 +56,7 @@ export function Navbar() {
           }`}
         >
           <div className="bg-[#332f2c] text-[#d2c7ba] text-[10px] py-2 text-center tracking-[0.15em] uppercase font-medium">
-            Natural Hair Braiding & Deep Conditioning — Happy Valley, OR
+            Braids, Curls & Silk Press — Happy Valley, OR
           </div>
         </div>
 

@@ -16,21 +16,12 @@ export interface GalleryItem {
   styleTag: string;
   /** Aspect ratio hint for masonry — 'portrait' | 'landscape' | 'square' */
   aspect: 'portrait' | 'landscape' | 'square';
-  /** Deep link service variation ID */
+  /** Deep link into the booking flow (a key of serviceLinks in data.ts) */
   serviceId?: string;
 }
 
 /* ── Gallery items (photos from the shared Drive folder) ── */
 const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: 'g1',
-    type: 'photo',
-    src: '/gallery/look-01.jpg',
-    caption: "Smedium Box Braids → 2-Strand Twists",
-    styleTag: 'Twists',
-    aspect: 'portrait',
-    serviceId: 'women-twists',
-  },
   {
     id: 'g2',
     type: 'photo',
@@ -47,7 +38,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Short Curls with Blonde Highlights",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
+    serviceId: 'curls',
   },
   {
     id: 'g4',
@@ -56,7 +47,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Kids' Curl Transformation — Before & After",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
+    serviceId: 'curls',
   },
   {
     id: 'g5',
@@ -66,15 +57,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
     serviceId: 'half-4-6',
-  },
-  {
-    id: 'g6',
-    type: 'photo',
-    src: '/gallery/look-06.jpg',
-    caption: "6 Boho Cornrows",
-    styleTag: 'Boho Cornrows',
-    aspect: 'portrait',
-    serviceId: 'boho-6',
   },
   {
     id: 'g7',
@@ -93,15 +75,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     styleTag: 'Dutch Braids',
     aspect: 'portrait',
     serviceId: 'wash-dutch',
-  },
-  {
-    id: 'g9',
-    type: 'photo',
-    src: '/gallery/look-09.jpg',
-    caption: "10 Straight Back Cornrows",
-    styleTag: 'Straight Back',
-    aspect: 'portrait',
-    serviceId: 'sb-10',
   },
   {
     id: 'g10',
@@ -128,7 +101,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Soft Wavy Curls — Before & After",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
+    serviceId: 'curls',
   },
   {
     id: 'g13',
@@ -146,7 +119,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Highlighted Curl Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
+    serviceId: 'curls',
   },
   {
     id: 'g15',
@@ -164,16 +137,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Deep Curl Definition — Long Black Curls",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
-  },
-  {
-    id: 'g17',
-    type: 'photo',
-    src: '/gallery/look-17.jpg',
-    caption: "Men's Twists",
-    styleTag: 'Twists',
-    aspect: 'square',
-    serviceId: 'mens-smedium-twists',
+    serviceId: 'curls',
   },
   {
     id: 'g18',
@@ -182,7 +146,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Frizz to Defined Curls — Before & After",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
+    serviceId: 'curls',
   },
   {
     id: 'g19',
@@ -192,15 +156,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     styleTag: 'Straight Back',
     aspect: 'portrait',
     serviceId: 'sb-6',
-  },
-  {
-    id: 'g20',
-    type: 'photo',
-    src: '/gallery/look-20.jpg',
-    caption: "Full Scalp Treatment",
-    styleTag: 'Scalp Treatment',
-    aspect: 'portrait',
-    serviceId: 'full-scalp-treatment',
   },
   {
     id: 'g21',
@@ -227,16 +182,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Natural Curl Transformation — Before & After",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
-  },
-  {
-    id: 'g24',
-    type: 'photo',
-    src: '/gallery/look-24.jpg',
-    caption: "12–15 Half Cornrows",
-    styleTag: 'Half Cornrows',
-    aspect: 'portrait',
-    serviceId: 'half-12-15',
+    serviceId: 'curls',
   },
   {
     id: 'g25',
@@ -245,7 +191,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Long Curl Transformation — Before & After",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
+    serviceId: 'curls',
   },
   {
     id: 'g26',
@@ -308,7 +254,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Defined Curls on Short Hair — Before & After",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
+    serviceId: 'curls',
   },
   {
     id: 'g33',
@@ -326,7 +272,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Natural Curl Definition — Before & After",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
+    serviceId: 'curls',
   },
   {
     id: 'g35',
@@ -335,7 +281,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Honey-Blonde Curl Definition — Before & After",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
-    serviceId: 'curl-transformation',
+    serviceId: 'curls',
   },
   {
     id: 'g36',
@@ -358,7 +304,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
 ];
 
 /* ── Filter Tags ── */
-const FILTER_TAGS = ['All', 'Straight Back', 'Half Cornrows', 'Boho Cornrows', 'Designs', 'Dutch Braids', 'Twists', 'Silk Press', 'Curl Transformation', 'Scalp Treatment'];
+const FILTER_TAGS = ['All', 'Straight Back', 'Half Cornrows', 'Designs', 'Dutch Braids', 'Silk Press', 'Curl Transformation'];
 
 /* ── Lightbox Modal ── */
 function Lightbox({
