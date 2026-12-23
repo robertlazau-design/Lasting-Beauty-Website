@@ -1,4 +1,5 @@
 import { openBooking } from '../lib/openBooking';
+import { PHONE_DISPLAY, SMS_URL, EMAIL } from '../contact';
 import { useState, useEffect, type ReactNode } from 'react';
 import { motion, AnimatePresence, type PanInfo } from 'motion/react';
 import { ChevronRight, ArrowLeft, ArrowRight, Copy, Check, MessageSquare, MapPin, Sparkles, Clock, Scissors } from 'lucide-react';
@@ -49,7 +50,7 @@ function stepsFor(a: Answers): StepId[] {
     if (a.braidType === 'cornrows') steps.push('cornrowStyle', 'count', 'design');
     steps.push('mask');
   } else if (a.path === 'silk') {
-    steps.push('beachy');
+    steps.push('thickness', 'beachy');
   }
   steps.push('card');
   return steps;
@@ -171,10 +172,24 @@ function Strands({ n }: { n: number }) {
 }
 
 const THICKNESS: { id: Thickness; label: string; sub: string; icon: ReactNode }[] = [
-  { id: 'thin', label: 'Thin', sub: 'Fine strands, you can see your scalp easily', icon: <Strands n={1} /> },
-  { id: 'medium', label: 'Medium', sub: 'Somewhere in the middle', icon: <Strands n={2} /> },
-  { id: 'thick', label: 'Thick', sub: 'Lots of hair, takes a while to wash and dry', icon: <Strands n={3} /> },
-  { id: 'mens', label: "Men's", sub: 'Side shaved, up to shoulder length', icon: <Scissors className="w-5 h-5" /> },
+  {
+    id: 'thinMed',
+    label: 'Thin to medium',
+    sub: 'Your hair has a lighter feel with less overall fullness, or lands in the middle between thin and thick.',
+    icon: <Strands n={2} />,
+  },
+  {
+    id: 'thick',
+    label: 'Thick',
+    sub: 'Your hair feels full, dense and abundant, with a larger amount of hair to work with.',
+    icon: <Strands n={3} />,
+  },
+  {
+    id: 'sides',
+    label: 'Sides shaved, long on top',
+    sub: "The sides are shaved and you have longer hair on top. Thickness doesn't matter for this one.",
+    icon: <Scissors className="w-5 h-5" />,
+  },
 ];
 
 /* ── Main component ── */
@@ -251,7 +266,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
       case 'path':
         return (
           <>
-            <Question title="Hi, I'm Marissa! What are we doing with your hair?" sub="Let's find the perfect appointment for you." />
+            <Question title="Hi, I'm Marissa! What service are you looking to get done?" sub="Let's find the perfect appointment for you." />
             <div className="flex flex-col gap-3">
               {mainPaths.map((p) => (
                 <Choice
@@ -270,17 +285,17 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
       case 'visit':
         return (
           <>
-            <Question title="Have you sat in my chair for curls before?" />
+            <Question title="Have you sat in my chair before?" />
             <div className="flex flex-col gap-3">
               <Choice
                 onClick={() => answer({ visit: 'new' })}
-                title="This is my first time"
+                title="I'm a new client"
                 sub="First visits start with the New Client Curly Experience or a Wash n Go."
                 icon={<Sparkles className="w-5 h-5" />}
               />
               <Choice
                 onClick={() => answer({ visit: 'returning' })}
-                title="Yes, I'm back!"
+                title="I'm a returning client"
                 sub="Returning clients can book any curly service."
                 icon={<ArrowRight className="w-5 h-5" />}
               />
@@ -291,8 +306,8 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
       case 'curlService': {
         const options = curlServices.filter((s) => !answers.visit || s.visits.includes(answers.visit));
         const fromPrice = (id: string) => {
-          const prices = (['thin', 'thick', 'mens'] as Thickness[]).map(
-            (t) => resolve({ path: 'curls', curlService: id as Answers['curlService'], thickness: t })!.service.price,
+          const prices = THICKNESS.map(
+            (t) => resolve({ path: 'curls', curlService: id as Answers['curlService'], thickness: t.id })!.service.price,
           );
           return Math.min(...prices);
         };
@@ -317,17 +332,19 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
       }
 
       case 'thickness': {
-        const isCurls = answers.path === 'curls';
-        const options = THICKNESS.filter((t) => isCurls || t.id !== 'mens');
+        // Curls and silk press are priced by thickness, so show the price on each tile. Braids aren't.
+        const byThickness = answers.path !== 'braids';
+        const priced = (t: Thickness) => resolve({ ...answers, thickness: t, beachy: false });
+        const options = THICKNESS.filter((t) => !byThickness || priced(t.id));
         return (
           <>
             <Question
-              title={isCurls ? 'Tell me about your hair. How thick is it?' : 'How thick is your hair?'}
+              title="Tell me about your hair"
               sub="Not sure? Pick your best guess, or DM me a photo."
             />
             <div className="flex flex-col gap-3">
               {options.map((t) => {
-                const r = isCurls ? resolve({ ...answers, thickness: t.id }) : null;
+                const r = byThickness ? priced(t.id) : null;
                 const time = formatMinutes(r?.service.minutes);
                 return (
                   <Choice
@@ -348,7 +365,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
       case 'braidType':
         return (
           <>
-            <Question title="Are you looking for cornrows or Dutch braids?" sub="Here's the difference, short and sweet." />
+            <Question title="Are you looking for cornrows or Dutch braids?" sub="I braid your natural hair only, no added hair. All hair types are welcome." />
             <div className="flex flex-col gap-3">
               {braidTypes.map((b) => (
                 <Choice key={b.id} onClick={() => answer({ braidType: b.id })} title={b.name} sub={b.tagline} image={b.image} />
@@ -489,11 +506,10 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
 
     return (
       <div className="bg-gradient-to-br from-[#fcfbf9] to-[#f5efe9] p-5 sm:p-7 w-full rounded-[2rem] border border-[#e5dfd6] shadow-xl relative overflow-hidden">
-        <span className="inline-block bg-[#8c7768]/15 text-[#8c7768] px-3 py-1 rounded-full text-[9px] uppercase tracking-widest font-semibold mb-3">
-          You're all set!
-        </span>
         <h3 className="text-2xl sm:text-3xl font-serif text-[#332f2c] leading-tight">{service.name}</h3>
-        <p className="text-[10px] text-[#8c7768] uppercase tracking-widest font-semibold mt-2">{detail.join(' · ')}</p>
+        {detail.length > 0 && (
+          <p className="text-[10px] text-[#8c7768] uppercase tracking-widest font-semibold mt-2">{detail.join(' · ')}</p>
+        )}
 
         {/* Price and time */}
         <div className={`grid ${totalTime ? 'grid-cols-2' : 'grid-cols-1'} gap-3 my-5`}>
@@ -558,17 +574,24 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
             <p className="flex gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#8c7768] mt-1.5 shrink-0" />
               <span>
-                When you pick your time on GlossGenius, add the{' '}
+                When you pick your time, add the{' '}
                 <strong className="text-[#332f2c]">{addOns.map((a) => a.name + (a.name === deepConditioning.name ? '' : ' design')).join(' and ')}</strong>{' '}
                 to your appointment.
               </span>
             </p>
           )}
-          {/* ASK MARISSA: is the $25 deposit the same for every service? */}
           <p className="flex gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#8c7768] mt-1.5 shrink-0" />
             <span>
-              <strong className="text-[#332f2c] font-semibold">$25 non-refundable deposit</strong> at checkout, applied to your balance.
+              <strong className="text-[#332f2c] font-semibold">{money(service.deposit)} deposit</strong> at checkout. It goes towards your total and is
+              non-refundable unless I need to cancel.
+            </span>
+          </p>
+          <p className="flex gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#8c7768] mt-1.5 shrink-0" />
+            <span>
+              Please complete the <strong className="text-[#332f2c] font-semibold">form + waiver</strong> after booking. Your appointment stays pending
+              until I review and accept it.
             </span>
           </p>
           <p className="flex gap-2">
@@ -584,27 +607,34 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
           }}
           className="w-full bg-[#8c7768] text-white font-medium tracking-[0.2em] text-xs py-4 sm:py-5 rounded-full hover:bg-[#726155] transition-all shadow-md active:scale-95 uppercase flex items-center justify-center gap-2 group"
         >
-          <span>{opened ? 'Open GlossGenius again' : 'Pick your date on GlossGenius'}</span>
+          <span>{opened ? 'Open booking again' : 'Pick your date'}</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </button>
 
         {opened && (
           <p className="mt-3 text-center text-[11px] text-emerald-700 font-medium">
-            ✓ GlossGenius is open. Pick your date and time to reserve your spot.
+            ✓ Booking is open. Pick your date and time to reserve your spot.
           </p>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-[10px] text-[#8c7768] uppercase tracking-[0.15em] font-semibold">
+        <div className="mt-4 flex justify-center text-[10px] text-[#8c7768] uppercase tracking-[0.15em] font-semibold">
           <button onClick={handleCopy} className="inline-flex items-center gap-1.5 hover:text-[#332f2c] transition-colors">
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span className={copied ? 'text-emerald-700' : ''}>{copied ? 'Link copied!' : 'Copy booking link'}</span>
           </button>
-          <span className="text-[#d2c7ba]">•</span>
-          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#332f2c] transition-colors">
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Questions? DM me</span>
-          </a>
         </div>
+
+        <p className="mt-5 text-center text-xs text-[#6d6259] leading-relaxed">
+          Questions? Please text or email
+          <br />
+          <a href={SMS_URL} className="inline-block py-1 text-[#332f2c] underline decoration-[#8c7768] hover:text-[#8c7768] transition-colors">
+            {PHONE_DISPLAY}
+          </a>
+          <br />
+          <a href={`mailto:${EMAIL}`} className="inline-block py-1 text-[#332f2c] underline decoration-[#8c7768] hover:text-[#8c7768] transition-colors">
+            {EMAIL}
+          </a>
+        </p>
 
         <p className="mt-6 text-center font-script text-2xl text-[#8c7768]">See you soon! — Marissa</p>
       </div>
