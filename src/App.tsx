@@ -83,7 +83,7 @@ export default function App() {
               FIND YOUR STYLE
             </h2>
             <p className="text-[11px] uppercase tracking-[0.3em] text-[#8c7768] font-medium max-w-md mx-auto">
-              Choose your service, pick your look, and book directly through GlossGenius
+              Answer a few quick questions, then pick your date
             </p>
           </div>
 

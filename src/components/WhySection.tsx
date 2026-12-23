@@ -1,22 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { Users, DollarSign, Heart } from 'lucide-react';
+import { Users, Waves, Car, Coffee, Sparkles } from 'lucide-react';
+import { FacebookLink } from './FacebookLink';
 
 const features = [
   {
     icon: Users,
     title: 'All Hair Types Welcome',
-    description: 'Ages 5 and up, all hair textures. Whether natural, relaxed, or straight — you\'re welcome in the chair.',
+    description: 'Every hair type is welcome in my chair for braiding services.',
   },
   {
-    icon: DollarSign,
-    title: 'Transparent Pricing',
-    description: 'Same pricing for kids and adults. No hidden fees, no surprises — just straightforward service.',
+    icon: Waves,
+    title: 'I Have Curls Too',
+    description: "I have curly hair myself, and I've been through plenty of trial and error over the years. Let me give you the knowledge I have now.",
   },
   {
-    icon: Heart,
-    title: 'Natural Hair Specialist',
-    description: 'Years of expertise in braids, cornrows, and protective styling with a focus on hair health and deep conditioning.',
+    icon: Car,
+    title: 'Free, Easy Parking',
+    description: "I'm located in a nice area with a parking lot. You don't need to worry about street parking or paying to park.",
+  },
+  {
+    icon: Coffee,
+    title: 'Snacks & Drinks on Me',
+    description: "Snacks and beverages are complimentary, and not just the basic stuff. There's matcha, coffee, teas, sodas, and the list goes on.",
+  },
+  {
+    icon: Sparkles,
+    title: 'A Clean Space',
+    description: "Fun fact about me: I'm a germaphobe! You'll be coming into a clean, pleasant-smelling environment.",
   },
 ];
 
@@ -77,14 +88,14 @@ export function WhySection() {
         </div>
 
         {/* Feature cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
           {features.map((feature, i) => (
             <motion.div
               key={feature.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
-              className="group bg-white/70 backdrop-blur-sm border border-[#e5dfd6] rounded-2xl p-8 lg:p-10 text-center hover:shadow-[0_8px_40px_rgba(140,119,104,0.1)] hover:border-[#c5bcb1] transition-all duration-500 hover:-translate-y-1"
+              className="group w-full md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4rem)/3)] bg-white/70 backdrop-blur-sm border border-[#e5dfd6] rounded-2xl p-8 lg:p-10 text-center hover:shadow-[0_8px_40px_rgba(140,119,104,0.1)] hover:border-[#c5bcb1] transition-all duration-500 hover:-translate-y-1"
             >
               <div className="w-16 h-16 bg-[#f5efe9] rounded-full flex items-center justify-center mx-auto mb-6 border border-[#e5dfd6] group-hover:bg-[#8c7768] group-hover:border-[#8c7768] transition-all duration-500">
                 <feature.icon className="w-7 h-7 text-[#8c7768] group-hover:text-white transition-colors duration-500" />
@@ -118,7 +129,7 @@ export function WhySection() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <a
               href="https://www.tiktok.com/@braids_by_lastingbeauty"
               target="_blank"
@@ -143,6 +154,11 @@ export function WhySection() {
               </svg>
               <span>Instagram</span>
             </a>
+            <FacebookLink
+              label="Facebook"
+              iconClassName="w-3.5 h-3.5"
+              className="flex items-center gap-2 px-5 py-3 bg-[#8c7768] text-white hover:bg-[#726155] rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 active:scale-95 shadow-sm"
+            />
           </div>
         </motion.div>
       </div>

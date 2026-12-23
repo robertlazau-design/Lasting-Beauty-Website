@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { PHONE_DISPLAY, SMS_URL, EMAIL } from '../contact';
 import { ChevronDown, Clock, MapPin, AlertCircle, HelpCircle, FileText, CheckCircle, ExternalLink } from 'lucide-react';
 
 /* ── Accordion Item ── */
@@ -140,19 +141,34 @@ function RequirementBullet({ children }: { children: React.ReactNode }) {
 
 /* ── Business Hours Data ── */
 const businessHours = [
-  { day: 'Monday', hours: 'Closed' },
-  { day: 'Tuesday', hours: 'Closed' },
-  { day: 'Wednesday', hours: 'Closed' },
-  { day: 'Thursday', hours: '11 AM – 6 PM' },
-  { day: 'Friday', hours: '8 AM – 6 PM' },
-  { day: 'Saturday', hours: '9 AM – 4 PM' },
   { day: 'Sunday', hours: 'Closed' },
+  { day: 'Monday', hours: 'Closed' },
+  { day: 'Tuesday', hours: '9 AM – 4:30 PM' },
+  { day: 'Wednesday', hours: '8 AM – 5 PM' },
+  { day: 'Thursday', hours: '8 AM – 5 PM' },
+  { day: 'Friday', hours: '8 AM – 5 PM' },
+  { day: 'Saturday', hours: '9 AM – 3 PM' },
 ];
+
+/** A stylist or salon Marissa recommends, linked to their Instagram. */
+function Recommended({ handle }: { handle: string }) {
+  return (
+    <a
+      href={`https://www.instagram.com/${handle}/`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-medium text-[#8c7768] underline hover:text-[#332f2c] transition-colors"
+    >
+      @{handle}
+    </a>
+  );
+}
 
 /* ── FAQ Data ── */
 const faqItems = [
   {
     question: 'Do you offer box braids / knotless?',
+    // ASK MARISSA: @braidsbyberry isn't an Instagram account. Link it once she sends the right one.
     answer: (
       <>
         No, I recommend my knotless braider{' '}
@@ -160,6 +176,11 @@ const faqItems = [
         can find her on Instagram or TikTok.
       </>
     ),
+  },
+  {
+    // ASK MARISSA: she added this question without an answer. This one comes from her service list.
+    question: 'Do you offer any twisting styles?',
+    answer: 'Not at this time. My braided services are Dutch braids, cornrows, and half cornrows.',
   },
   {
     question: 'Do you braid kids hair?',
@@ -182,8 +203,7 @@ const faqItems = [
     answer: (
       <>
         No, I recommend checking out{' '}
-        <span className="font-medium text-[#8c7768]">@hairhaven</span>. You can
-        find the salon on Instagram and TikTok.
+        <Recommended handle="hairhaven503" /> on Instagram.
       </>
     ),
   },
@@ -192,8 +212,8 @@ const faqItems = [
     answer: (
       <>
         No, I recommend checking out{' '}
-        <span className="font-medium text-[#8c7768]">@thehaircollective</span>.
-        There are many stylists there that do. You can find them on Instagram.
+        <Recommended handle="thehaircollectivehv" /> on Instagram. There are many
+        stylists there that do.
       </>
     ),
   },
@@ -289,22 +309,22 @@ export function InfoSection() {
           >
             <ul className="flex flex-col gap-4">
               <RequirementBullet>
-                Hair must be <span className="font-medium text-[#332f2c]">4 inches or longer</span> for braiding services.
+                Please complete the <span className="font-medium text-[#332f2c]">form + waiver</span> after booking. All appointments remain pending until the form is reviewed and accepted.
               </RequirementBullet>
               <RequirementBullet>
-                Please <span className="font-medium text-[#332f2c]">do not bring children</span> to the salon unless they have a scheduled appointment and are receiving the service.
+                Please arrive with <span className="font-medium text-[#332f2c]">detangled hair</span>. If it isn't detangled, I won't have enough time for your service, and we'll need to reschedule with a 50% charge to your remaining balance after the deposit.
+              </RequirementBullet>
+              <RequirementBullet>
+                For <span className="font-medium text-[#332f2c]">curly cuts and the curly experience</span>, come with clean hair, air-dried or diffused, worn down in its natural state. Please don't stretch it or put it in a ponytail, bun or braid beforehand.
+              </RequirementBullet>
+              <RequirementBullet>
+                For <span className="font-medium text-[#332f2c]">braiding services</span>, hair must be 4 inches or longer. Arrive with it down, or in a bun, ponytail or 3-strand braid. No other styles (cornrows, twists, singles, etc.).
               </RequirementBullet>
               <RequirementBullet>
                 What's included (wash, treatment, blow-dry) depends on the service. You'll see it on your appointment card when you book above.
               </RequirementBullet>
               <RequirementBullet>
-                Please come with your hair <span className="font-medium text-[#332f2c]">mostly detangled</span> (dry and detangled for curly services). 15 minutes of detangling is included in the service. Arriving with severely tangled hair will require rescheduling with a 50% charge.
-              </RequirementBullet>
-              <RequirementBullet>
-                Arrive with your hair in its <span className="font-medium text-[#332f2c]">natural state</span> — down, bun, ponytail, or 3-strand braid. No other styles (cornrows, twists, singles, etc.).
-              </RequirementBullet>
-              <RequirementBullet>
-                Please complete the <span className="font-medium text-[#332f2c]">form + waiver</span> after booking. All appointments remain pending until the form is reviewed and accepted.
+                Please <span className="font-medium text-[#332f2c]">do not bring children</span> to the salon unless they have a scheduled appointment and are receiving the service.
               </RequirementBullet>
             </ul>
           </AccordionItem>
@@ -422,27 +442,22 @@ export function InfoSection() {
                 Cards are stored on file and charged after the appointment is completed. <span className="font-medium text-[#332f2c]">Cash is accepted too.</span>
               </PolicyBullet>
               <PolicyBullet>
-                A <span className="font-medium text-[#332f2c]">24-hour notice</span> is required when cancelling, otherwise a 50% charge applies.
+                A <span className="font-medium text-[#332f2c]">24-hour notice</span> is required when cancelling, otherwise a 50% charge applies to the remaining balance after the deposit.
               </PolicyBullet>
               <PolicyBullet>
-                If you reschedule within the 24-hour mark, you will not be charged. The reschedule limit is{' '}
-                <span className="font-medium text-[#332f2c]">1 time per appointment</span> before being charged.
+                Deposits are <span className="font-medium text-[#332f2c]">non-refundable</span> unless I need to cancel the appointment. The deposit goes towards the total amount.
               </PolicyBullet>
               <PolicyBullet>
-                Deposits are <span className="font-medium text-[#332f2c]">non-refundable</span> unless the stylist has to cancel on you.
-              </PolicyBullet>
-              <PolicyBullet>
-                Appointments remain pending until the deposit and form are completed. If not completed within{' '}
-                <span className="font-medium text-[#332f2c]">3 hours</span>, the appointment is cancelled.
+                Appointments remain <span className="font-medium text-[#332f2c]">pending until I approve them</span>.
               </PolicyBullet>
               <PolicyBullet>
                 <span className="font-medium text-[#332f2c]">No-show</span> appointments result in a 100% charge of the service.
               </PolicyBullet>
               <PolicyBullet>
-                There is a <span className="font-medium text-[#332f2c]">10-minute grace period</span>. After 10 minutes, a $10 late fee applies. After 20 minutes, the appointment is cancelled with a 100% charge — unless you communicate and reschedule.
+                There is a <span className="font-medium text-[#332f2c]">10-minute grace period</span>. After 10 minutes, a $10 late fee applies. After 20 minutes, if I have not heard from you, the appointment is cancelled with a 100% charge.
               </PolicyBullet>
               <PolicyBullet>
-                Please arrive with prepped hair as described in the requirements. If detangling exceeds 15 minutes, the appointment will be rescheduled with a 50% charge.
+                Please arrive with <span className="font-medium text-[#332f2c]">detangled hair</span>. If your hair is not detangled, I will not have enough time to perform your service. The appointment will be rescheduled, with a 50% charge to your remaining balance after the deposit.
               </PolicyBullet>
             </ul>
           </AccordionItem>
@@ -455,24 +470,14 @@ export function InfoSection() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="text-center mt-10 text-xs text-[#8c7768] tracking-wide font-medium flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4"
         >
-          <span>Questions? Reach out before booking — I'm happy to help ✨</span>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://www.instagram.com/braids_by_lastingbeauty/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#332f2c] underline decoration-[#8c7768] hover:text-[#8c7768] transition-colors"
-            >
-              DM on Instagram
+          <span>Questions? Please text or email</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <a href={SMS_URL} className="py-1 text-[#332f2c] underline decoration-[#8c7768] hover:text-[#8c7768] transition-colors">
+              {PHONE_DISPLAY}
             </a>
             <span>•</span>
-            <a
-              href="https://www.tiktok.com/@braids_by_lastingbeauty"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#332f2c] underline decoration-[#8c7768] hover:text-[#8c7768] transition-colors"
-            >
-              TikTok
+            <a href={`mailto:${EMAIL}`} className="py-1 text-[#332f2c] underline decoration-[#8c7768] hover:text-[#8c7768] transition-colors">
+              {EMAIL}
             </a>
           </div>
         </motion.div>
