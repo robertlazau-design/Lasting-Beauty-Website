@@ -144,9 +144,9 @@ const businessHours = [
   { day: 'Sunday', hours: 'Closed' },
   { day: 'Monday', hours: 'Closed' },
   { day: 'Tuesday', hours: '9 AM – 4:30 PM' },
-  { day: 'Wednesday', hours: '8 AM – 5 PM' },
-  { day: 'Thursday', hours: '8 AM – 5 PM' },
-  { day: 'Friday', hours: '8 AM – 5 PM' },
+  { day: 'Wednesday', hours: '11 AM – 7 PM' },
+  { day: 'Thursday', hours: '11 AM – 7 PM' },
+  { day: 'Friday', hours: '9 AM – 5 PM' },
   { day: 'Saturday', hours: '9 AM – 3 PM' },
 ];
 
