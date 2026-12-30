@@ -16,7 +16,8 @@ const gg = (token: string) => `${GG_BOOK}?service_token=${token}`;
 export type Path = 'curls' | 'braids' | 'silk';
 export type Visit = 'new' | 'returning';
 export type CurlService = 'new-client' | 'returning' | 'wash-n-go' | 'dry-cut';
-export type Thickness = 'thin' | 'medium' | 'thick' | 'mens';
+/** Thin and medium share a price. "sides" is sides shaved, long on top (men's pricing on Marissa's sheet). */
+export type Thickness = 'thinMed' | 'thick' | 'sides';
 export type BraidType = 'dutch' | 'cornrows';
 export type CornrowStyle = 'full' | 'half' | 'singles';
 export type DesignId = 'pop-smoke' | 'zigzag' | 'swirl' | 'cross-over' | 'heart';
@@ -43,6 +44,7 @@ export interface Bookable {
   pricePlus?: boolean;
   /** Minutes. Leave out when Marissa hasn't given a time yet (the site hides it). */
   minutes?: number;
+  deposit: number;
   bookingUrl: string;
 }
 
@@ -63,9 +65,12 @@ export interface CurlServiceInfo {
   /** Full description on the appointment card. */
   description: string;
   visits: Visit[];
-  /** Thickness tiles offered. */
-  thicknesses: Thickness[];
+  /** How to arrive. */
+  arrival: string;
 }
+
+const CURLY_ARRIVAL =
+  'Please arrive with clean, fully detangled hair that has been air-dried or dried with a diffuser. Do not stretch or alter your natural curl pattern with a comb attachment, ponytail, bun, braid or other styling methods before your appointment. Please wear your hair down in its natural state.';
 
 export const curlServices: CurlServiceInfo[] = [
   {
@@ -75,7 +80,7 @@ export const curlServices: CurlServiceInfo[] = [
     description:
       "Your appointment begins with a full consultation, with education throughout, so you leave feeling confident about your curls and how to take care of them. You'll receive a curly cut, followed by a detox shampoo and a deep treatment for your hair's specific needs. Then we move on to styling, with products chosen for your desired look, and finish with a hooded dryer or diffuser. To wrap up, I'll send you a PDF blueprint of the new routine we created together, with links to all my product recommendations.",
     visits: ['new'],
-    thicknesses: ['thin', 'medium', 'thick', 'mens'],
+    arrival: CURLY_ARRIVAL,
   },
   {
     id: 'returning',
@@ -84,7 +89,7 @@ export const curlServices: CurlServiceInfo[] = [
     description:
       "Your appointment begins with a full consultation, with education throughout, so you leave feeling confident about your curls and how to take care of them. You'll receive a curly cut, followed by a detox shampoo and a deep treatment for your hair's specific needs. Then we move on to styling, with products chosen for your desired look, and finish with a hooded dryer or diffuser.",
     visits: ['returning'],
-    thicknesses: ['thin', 'medium', 'thick', 'mens'],
+    arrival: CURLY_ARRIVAL,
   },
   {
     id: 'wash-n-go',
@@ -93,7 +98,7 @@ export const curlServices: CurlServiceInfo[] = [
     description:
       "Your appointment begins with a wash, plus a deep condition if you'd like to add it to your service. Then we style with products chosen for your desired look and finish with a diffuser or hooded dryer.",
     visits: ['new', 'returning'],
-    thicknesses: ['thin', 'medium', 'thick', 'mens'],
+    arrival: 'Please come with detangled hair.',
   },
   {
     id: 'dry-cut',
@@ -102,39 +107,38 @@ export const curlServices: CurlServiceInfo[] = [
     description:
       "The dry cut is exclusive to returning clients who want a quick refresh. It's great for maintaining your shape while being in and out of the salon. This service is cutting only, with no full wash, treatment or styling session.",
     visits: ['returning'],
-    thicknesses: ['thin', 'medium', 'thick', 'mens'],
+    arrival: CURLY_ARRIVAL,
   },
 ];
 
-/** Thin and medium share a price on Marissa's sheet. */
-type CurlTier = 'thinMed' | 'thick' | 'mens';
-const curlTier = (t: Thickness): CurlTier => (t === 'thick' ? 'thick' : t === 'mens' ? 'mens' : 'thinMed');
+const NEW_CURLY = 'New Client Curly Experience';
+const RETURNING_CURLY = 'Returning Client Curly Experience';
 
-// ASK MARISSA: the new curly services aren't on GlossGenius yet, so they use the general booking page.
-const curlPrices: Record<CurlService, Record<CurlTier, Bookable>> = {
+// ASK MARISSA: every GG_BOOK below needs its own booking link once the service is set up in GlossGenius.
+const curlPrices: Record<CurlService, Record<Thickness, Bookable>> = {
   'new-client': {
-    thinMed: { name: 'New Client Curly Experience (Thin to Medium)', price: 290, minutes: 210, bookingUrl: GG_BOOK },
-    // ASK MARISSA: sheet says "4.2hr"; shown as 4h 12m.
-    thick: { name: 'New Client Curly Experience (Thick)', price: 350, minutes: 252, bookingUrl: GG_BOOK },
-    mens: { name: "New Client Curly Experience (Men's)", price: 200, minutes: 150, bookingUrl: GG_BOOK },
+    thinMed: { name: NEW_CURLY, price: 290, minutes: 210, deposit: 100, bookingUrl: GG_BOOK },
+    // ASK MARISSA: sheet says "4.2hr"; shown as 4h 12m. Did she mean 4h 20m?
+    thick: { name: NEW_CURLY, price: 350, minutes: 252, deposit: 100, bookingUrl: GG_BOOK },
+    sides: { name: NEW_CURLY, price: 200, minutes: 150, deposit: 100, bookingUrl: GG_BOOK },
   },
   returning: {
-    thinMed: { name: 'Returning Client Curly Experience (Thin to Medium)', price: 225, minutes: 180, bookingUrl: GG_BOOK },
-    thick: { name: 'Returning Client Curly Experience (Thick)', price: 315, minutes: 230, bookingUrl: GG_BOOK },
-    mens: { name: "Returning Client Curly Experience (Men's)", price: 150, minutes: 120, bookingUrl: GG_BOOK },
+    thinMed: { name: RETURNING_CURLY, price: 225, minutes: 180, deposit: 100, bookingUrl: GG_BOOK },
+    thick: { name: RETURNING_CURLY, price: 315, minutes: 230, deposit: 100, bookingUrl: GG_BOOK },
+    sides: { name: RETURNING_CURLY, price: 150, minutes: 120, deposit: 100, bookingUrl: GG_BOOK },
   },
   'wash-n-go': {
-    // Today's "Wash n Go!" listing on GlossGenius ($150, 105 min).
-    thinMed: { name: 'Wash n Go (Thin to Medium)', price: 150, minutes: 105, bookingUrl: gg('1000f-821ef605-c047-411b-a346-2f60ece61ca0') },
-    // ASK MARISSA: times for thick and men's.
-    thick: { name: 'Wash n Go (Thick)', price: 175, bookingUrl: GG_BOOK },
-    mens: { name: "Wash n Go (Men's)", price: 100, bookingUrl: GG_BOOK },
+    // Time is from today's "Wash n Go!" listing on GlossGenius ($150, 105 min).
+    thinMed: { name: 'Wash n Go', price: 150, minutes: 105, deposit: 50, bookingUrl: gg('1000f-821ef605-c047-411b-a346-2f60ece61ca0') },
+    // ASK MARISSA: times for thick and sides shaved.
+    thick: { name: 'Wash n Go', price: 175, deposit: 50, bookingUrl: GG_BOOK },
+    sides: { name: 'Wash n Go', price: 100, deposit: 50, bookingUrl: GG_BOOK },
   },
   'dry-cut': {
-    // ASK MARISSA: times. Men's shares the thin-to-medium price.
-    thinMed: { name: 'Dry Cut (Thin to Medium)', price: 100, bookingUrl: GG_BOOK },
-    thick: { name: 'Dry Cut (Thick)', price: 120, bookingUrl: GG_BOOK },
-    mens: { name: "Dry Cut (Men's)", price: 100, bookingUrl: GG_BOOK },
+    // ASK MARISSA: times.
+    thinMed: { name: 'Dry Cut', price: 100, deposit: 50, bookingUrl: GG_BOOK },
+    thick: { name: 'Dry Cut', price: 120, deposit: 50, bookingUrl: GG_BOOK },
+    sides: { name: 'Dry Cut', price: 100, deposit: 50, bookingUrl: GG_BOOK },
   },
 };
 
@@ -154,7 +158,7 @@ export const braidTypes: BraidTypeInfo[] = [
     name: 'Dutch braids',
     tagline: 'Two braids close to the scalp, with gentle tension. Perfect for tender heads.',
     description:
-      'A classic protective style: two braids, braided close to the scalp, with just the right amount of tension, not too tight and not too loose. Includes a shampoo and condition.',
+      'Dutch braids are a classic protective hairstyle with 2 braids, braided close to the scalp. They are perfect for tender heads, with just the right amount of tension, not too tight or too loose. This service includes a shampoo and condition.',
     image: '/gallery/look-08.jpg',
   },
   {
@@ -162,7 +166,7 @@ export const braidTypes: BraidTypeInfo[] = [
     name: 'Cornrows',
     tagline: 'More, smaller braids close to the scalp, straight back or your own design.',
     description:
-      'A versatile style braided close to the scalp, straight back or in your own design. Includes a shampoo, conditioning and blow-dry.',
+      'Cornrows are a versatile style braided close to the scalp, straight back or in your desired design. This service includes a shampoo, conditioning, and blow-dry.',
     image: '/gallery/look-07.jpg',
   },
 ];
@@ -184,7 +188,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     name: 'Full head',
     tagline: 'Cornrows all over, straight back or a design.',
     description:
-      'A versatile style braided close to the scalp, straight back or in your own design. Includes a shampoo, conditioning and blow-dry.',
+      'Cornrows are a versatile style braided close to the scalp, straight back or in your desired design. This service includes a shampoo, conditioning, and blow-dry.',
     image: '/gallery/look-28.jpg',
     countQuestion: 'How many braids are we doing?',
     counts: [
@@ -196,9 +200,9 @@ export const cornrowStyles: CornrowStyleInfo[] = [
   {
     id: 'half',
     name: 'Half cornrows',
-    tagline: 'Cornrows on half your head, the rest left out natural.',
+    tagline: 'Up to 10 cornrows on half your head, the rest left out natural.',
     description:
-      'Cornrows straight back or in a design on half your head, with the rest of your hair left out and styled in its natural state. Includes a shampoo and condition.',
+      'Half cornrows feature straight back or design braids, while the rest of your hair is left out and styled in its natural state. This service includes a shampoo and condition.',
     image: '/gallery/look-27.jpg',
     countQuestion: 'How many braids up top?',
     counts: [
@@ -211,7 +215,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     name: 'Half cornrows into singles',
     tagline: 'Cornrows on one half, individual braids on the other.',
     description:
-      'Cornrows braided on half your head, and individual braids with box-style parting on the other half. Includes a shampoo and condition.',
+      'Cornrows braided on half the head, and individual braids with box-style parting on the other half. This service includes a shampoo and condition.',
     countQuestion: 'How big do you want your singles?',
     counts: [
       { id: 'smedium', label: 'Smedium singles', hint: 'Between small and medium' },
@@ -220,29 +224,33 @@ export const cornrowStyles: CornrowStyleInfo[] = [
   },
 ];
 
-// ASK MARISSA: braid prices and times aren't on her new sheet. These are the site's current
-// numbers, and several don't match GlossGenius. Does thickness change the price?
+// ASK MARISSA: braid prices and times aren't in her Dec 22 notes. These are the site's current
+// numbers. Half cornrows and large singles don't match GlossGenius.
+const BRAID_DEPOSIT = 75;
+const DUTCH_DEPOSIT = 30;
+
 const dutchBraids: Bookable = {
   name: 'Wash & Dutch Braids',
   price: 55,
   minutes: 45,
+  deposit: DUTCH_DEPOSIT,
   bookingUrl: gg('1000f-5c4441e5-0065-4450-bd76-aa48dbfad421'),
 };
 
 const cornrowPrices: Record<CornrowStyle, Record<string, Bookable>> = {
   full: {
-    '4': { name: '4 Straight Back', price: 150, minutes: 135, bookingUrl: gg('1000f-9582cfd7-2b91-4fd5-9595-66fc3edbf59f') },
-    '6': { name: '6 Straight Back', price: 187, minutes: 150, bookingUrl: gg('1000f-626f9ab8-62b6-4ad3-aa77-3d9b0bd0f3af') },
-    '8': { name: '8 Straight Back', price: 225, minutes: 180, bookingUrl: gg('1000f-3e629606-5474-44e3-9cee-ecb62fd0b8df') },
+    '4': { name: '4 Straight Back', price: 150, minutes: 135, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-9582cfd7-2b91-4fd5-9595-66fc3edbf59f') },
+    '6': { name: '6 Straight Back', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-626f9ab8-62b6-4ad3-aa77-3d9b0bd0f3af') },
+    '8': { name: '8 Straight Back', price: 225, minutes: 180, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-3e629606-5474-44e3-9cee-ecb62fd0b8df') },
   },
   half: {
-    '4-6': { name: '4-6 Half Cornrows', price: 187, minutes: 150, bookingUrl: gg('1000f-9efdee2f-5f5d-4470-90f4-e13b76955558') },
-    '8-10': { name: '8-10 Half Cornrows', price: 262, minutes: 210, bookingUrl: gg('1000f-48b85b13-8685-4472-be45-09a7bb1688ca') },
+    '4-6': { name: '4-6 Half Cornrows', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-9efdee2f-5f5d-4470-90f4-e13b76955558') },
+    '8-10': { name: '8-10 Half Cornrows', price: 262, minutes: 210, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-48b85b13-8685-4472-be45-09a7bb1688ca') },
   },
   singles: {
-    smedium: { name: '6 Half Cornrows > Smedium Singles', price: 300, minutes: 240, bookingUrl: gg('1000f-029aec38-c215-4eb8-bc71-92c64fb5682c') },
+    smedium: { name: '6 Half Cornrows > Smedium Singles', price: 300, minutes: 240, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-029aec38-c215-4eb8-bc71-92c64fb5682c') },
     // ASK MARISSA: the site had $337; GlossGenius has $262+.
-    large: { name: '6 Half Cornrows > Large Singles', price: 337, minutes: 270, bookingUrl: gg('1000f-80f00b2b-41b4-4658-8bfc-b52dbac340d7') },
+    large: { name: '6 Half Cornrows > Large Singles', price: 337, minutes: 270, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-80f00b2b-41b4-4658-8bfc-b52dbac340d7') },
   },
 };
 
@@ -251,31 +259,30 @@ const cornrowPrices: Record<CornrowStyle, Record<string, Bookable>> = {
 export const silkPressInfo = {
   name: 'Silk Press',
   description:
-    "We start with a thorough consultation to check the health of your hair and see what needs to be cut to keep your ends healthy. Not every silk press needs a cut, but most do, and if yours doesn't, we skip it. Then comes a detoxifying wash and conditioning treatment, a pre-stretch blow-dry and your silk press. Once your hair is pressed, it sets under the dryer with a cool shot before your cut. After your cut, you can finish with loose, beachy curls for a soft, effortless look.",
+    "Your appointment begins with a thorough consultation to assess the health of your hair and see what needs to be cut to maintain healthy ends. From there, we start with a detoxifying wash and conditioning treatment, followed by a pre-stretch blow-dry and your silk press. Once your hair is pressed, we set it under the dryer with a cool shot before your haircut. After your cut, you'll have the option to finish with loose, beachy curls for a soft, effortless look.",
   image: '/gallery/look-31.jpg',
 };
 
-// ASK MARISSA: silk press price and time (the site's current numbers), and whether beachy curls cost extra.
-const silkPress: Bookable = {
-  name: 'Silk Press',
-  price: 187,
-  minutes: 150,
-  bookingUrl: gg('1000f-79329c7f-ea69-422e-a773-76c92b4fa4fc'),
+// ASK MARISSA: GlossGenius still lists one Silk Press at $187. It needs the new price, plus a second listing for thick hair.
+// Sides shaved isn't offered here because her sheet has no silk press price for it.
+const silkPress: Partial<Record<Thickness, Bookable>> = {
+  thinMed: { name: 'Silk Press', price: 300, minutes: 240, deposit: 100, bookingUrl: gg('1000f-79329c7f-ea69-422e-a773-76c92b4fa4fc') },
+  thick: { name: 'Silk Press', price: 375, minutes: 300, deposit: 100, bookingUrl: GG_BOOK },
 };
 
-/* ── Add-ons (prices from her GlossGenius page) ── */
+/* ── Add-ons (prices from her Dec 22 notes, times from her GlossGenius page) ── */
 
 export const deepConditioning: AddOn & { description: string } = {
   name: 'Deep Conditioning Mask',
-  price: 45,
+  price: 20,
   minutes: 35,
   description:
-    'Extra moisture to nourish and soften, with time under a heated dryer or steamer to help the treatment sink in.',
+    'Give your hair an extra boost of moisture with a mask designed to nourish and soften. It includes time under a heated dryer or steamer to help the treatment sink in.',
 };
 
 export const designs: (AddOn & { id: DesignId; image: string })[] = [
   { id: 'pop-smoke', name: 'Pop Smoke', price: 10, minutes: 15, image: '/gallery/look-33.jpg' },
-  { id: 'zigzag', name: 'Zig Zag', price: 25, pricePlus: true, minutes: 20, image: '/gallery/look-15.jpg' },
+  { id: 'zigzag', name: 'Zig Zag', price: 40, minutes: 20, image: '/gallery/look-15.jpg' },
   { id: 'swirl', name: 'Swirl', price: 15, minutes: 20, image: '/gallery/look-13.jpg' },
   { id: 'cross-over', name: 'Cross Over', price: 15, minutes: 20, image: '/gallery/look-10.jpg' },
   { id: 'heart', name: 'Heart', price: 15, minutes: 20, image: '/gallery/look-02.jpg' },
@@ -284,29 +291,22 @@ export const designs: (AddOn & { id: DesignId; image: string })[] = [
 /* ── Main choices ── */
 
 export const mainPaths: { id: Path; label: string; tagline: string; image: string; imagePosition?: string }[] = [
-  { id: 'curls', label: 'My curls', tagline: 'Cuts, wash n gos and curl care', image: '/gallery/look-23.jpg', imagePosition: 'bottom' },
-  { id: 'braids', label: 'Braids', tagline: 'Cornrows and Dutch braids', image: '/gallery/look-28.jpg' },
-  { id: 'silk', label: 'Silk press', tagline: 'Sleek, healthy and pressed', image: '/gallery/look-31.jpg' },
+  { id: 'curls', label: 'Curly Cut & Styling', tagline: 'Curly cuts, wash n gos and curl care', image: '/gallery/look-23.jpg', imagePosition: 'bottom' },
+  { id: 'braids', label: 'Braids', tagline: 'Cornrows and Dutch braids, all hair types welcome', image: '/gallery/look-28.jpg' },
+  { id: 'silk', label: 'Silk Press', tagline: 'Sleek, healthy and pressed', image: '/gallery/look-31.jpg' },
 ];
 
 /* ── Resolving answers to a booking ── */
 
 export interface Resolved {
   service: Bookable;
-  /** Short line shown under the service name. */
+  /** Short line shown under the service name (never hair thickness, at Marissa's request). */
   detail: string[];
   description: string;
   addOns: AddOn[];
   /** How to arrive. */
   arrival?: string;
 }
-
-const THICKNESS_LABEL: Record<Thickness, string> = {
-  thin: 'Thin hair',
-  medium: 'Medium hair',
-  thick: 'Thick hair',
-  mens: "Men's",
-};
 
 export function resolve(a: Answers): Resolved | null {
   const addOns: AddOn[] = [];
@@ -317,21 +317,21 @@ export function resolve(a: Answers): Resolved | null {
   if (a.path === 'curls' && a.curlService && a.thickness) {
     const info = curlServices.find((s) => s.id === a.curlService)!;
     return {
-      service: curlPrices[a.curlService][curlTier(a.thickness)],
-      detail: [THICKNESS_LABEL[a.thickness]],
+      service: curlPrices[a.curlService][a.thickness],
+      detail: [],
       description: info.description,
       addOns,
-      arrival: 'Please come with dry, detangled hair.',
+      arrival: info.arrival,
     };
   }
 
   if (a.path === 'braids' && a.braidType === 'dutch' && a.thickness) {
     return {
       service: dutchBraids,
-      detail: [THICKNESS_LABEL[a.thickness]],
+      detail: [],
       description: braidTypes[0].description,
       addOns,
-      arrival: 'Please come with your hair detangled.',
+      arrival: 'Please arrive with detangled hair.',
     };
   }
 
@@ -341,22 +341,22 @@ export function resolve(a: Answers): Resolved | null {
     if (!service) return null;
     return {
       service,
-      detail: [THICKNESS_LABEL[a.thickness], ...(design ? [`${design.name} design`] : [])],
+      detail: design ? [`${design.name} design`] : [],
       description: style.description,
       addOns,
-      arrival:
-        a.cornrowStyle === 'half'
-          ? 'Please come with your hair detangled and ready to style.'
-          : 'Please come with your hair detangled.',
+      arrival: 'Please arrive with detangled hair.',
     };
   }
 
-  if (a.path === 'silk' && a.beachy !== undefined) {
+  if (a.path === 'silk' && a.thickness && a.beachy !== undefined) {
+    const service = silkPress[a.thickness];
+    if (!service) return null;
     return {
-      service: silkPress,
+      service,
       detail: [a.beachy ? 'Finished with loose, beachy curls' : 'Sleek, straight finish'],
       description: silkPressInfo.description,
       addOns,
+      arrival: 'Please arrive with fully detangled hair.',
     };
   }
 

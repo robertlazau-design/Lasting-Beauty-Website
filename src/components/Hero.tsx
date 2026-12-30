@@ -70,23 +70,32 @@ export function Hero() {
         />
 
         {/* Main heading */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl tracking-[0.1em] text-[#332f2c] leading-none mb-1"
-        >
-          BRAIDED
-        </motion.h1>
-
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="block font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#8c7768] -mt-2 sm:-mt-4 rotate-[-2deg] tracking-wide"
-        >
-          for Lasting Beauty
-        </motion.span>
+        <h1 className="flex flex-col items-center">
+          <motion.span
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="block font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl tracking-[0.1em] text-[#332f2c] leading-none mb-1"
+          >
+            LASTING
+          </motion.span>{' '}
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="block font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-[#8c7768] -mt-2 sm:-mt-4 rotate-[-2deg] tracking-wide"
+          >
+            Beauty
+          </motion.span>{' '}
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.65 }}
+            className="block mt-3 font-serif italic text-xl sm:text-2xl md:text-3xl text-[#332f2c] tracking-wide"
+          >
+            by Marissa Martin
+          </motion.span>
+        </h1>
 
         {/* Subtitle */}
         <motion.p
