@@ -16,6 +16,11 @@ export default function App() {
   const [targetSelection, setTargetSelection] = useState<ServiceTargetSelection | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
 
+  /* Tab title when coming back from the gallery (index.html sets it on a fresh load) */
+  useEffect(() => {
+    document.title = 'Lasting Beauty by Marissa Martin | Curls, Braids & Silk Press';
+  }, []);
+
   /* Handle query parameters (?service=..., ?path=curls|braids|silk, old ?category=..., ?scrollTo=services) */
   useEffect(() => {
     const serviceParam = searchParams.get('service');

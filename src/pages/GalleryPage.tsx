@@ -495,8 +495,9 @@ export function GalleryPage() {
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.styleTag === activeFilter);
 
-  /* Scroll to top on mount */
+  /* Scroll to top on mount, and set the tab title (gallery.html sets it on a fresh load) */
   useEffect(() => {
+    document.title = 'Gallery: Braids, Curls & Silk Press | Lasting Beauty';
     window.scrollTo(0, 0);
   }, []);
 
