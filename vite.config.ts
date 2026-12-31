@@ -6,6 +6,13 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    build: {
+      rollupOptions: {
+        // One HTML file per page, so each has its own title and share preview
+        // and /gallery opens directly. A new route needs its own file here.
+        input: ['index.html', 'gallery.html'],
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
