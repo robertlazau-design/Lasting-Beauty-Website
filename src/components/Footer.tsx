@@ -96,7 +96,7 @@ export function Footer() {
                 href="https://www.instagram.com/braids_by_lastingbeauty/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-[#8c7768] hover:text-[#d2c7ba] font-mono transition-colors"
+                className="text-xs text-[#8c7768] hover:text-[#d2c7ba] transition-colors"
               >
                 @braids_by_lastingbeauty
               </a>
@@ -151,8 +151,9 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-[#3d342c] flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-[11px] text-[#6d6259] tracking-wider">
+        {/* Room at the bottom on phones, so the floating booking bar doesn't cover this line. */}
+        <div className="mt-16 pt-8 pb-16 sm:pb-0 border-t border-[#3d342c] flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-[11px] text-[#a3968e] tracking-wider">
             © {new Date().getFullYear()} Lasting Beauty. All rights reserved.
           </p>
         </div>

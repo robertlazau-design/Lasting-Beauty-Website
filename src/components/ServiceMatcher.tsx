@@ -77,7 +77,6 @@ function isAnswered(step: StepId, a: Answers): boolean {
 function reactionFor(prev: Answers, next: Answers): string | undefined {
   if (!prev.visit && next.visit === 'new') return 'Welcome!';
   if (!prev.visit && next.visit === 'returning') return 'So good to see you again!';
-  if (!prev.count && next.count) return 'Perfect.';
   if (prev.mask === undefined && next.mask) return 'Your hair is going to thank you.';
   if (prev.curlService === undefined && next.curlService) return 'Good choice.';
   return undefined;
@@ -119,7 +118,9 @@ function Choice({
     <button
       onClick={comingSoon ? undefined : onClick}
       aria-disabled={comingSoon || undefined}
-      className={`w-full border border-[#e5dfd6] text-left p-3 sm:p-4 rounded-2xl flex items-center gap-4 ${
+      className={`w-full border border-[#e5dfd6] text-left rounded-2xl flex items-center gap-4 ${
+        image ? 'overflow-hidden pr-3 sm:pr-4' : 'p-3 sm:p-4'
+      } ${
         comingSoon
           ? 'bg-white/40 cursor-default'
           : 'bg-white hover:bg-[#fcfbf9] hover:border-[#8c7768] hover:shadow-[0_4px_20px_rgba(140,119,104,0.12)] transition-all duration-300 group active:scale-[0.99]'
@@ -130,12 +131,12 @@ function Choice({
           src={image}
           alt=""
           loading="lazy"
-          className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 bg-[#f5efe9]"
+          className={`w-28 sm:w-40 aspect-square self-stretch object-cover shrink-0 bg-[#f5efe9] ${faded}`}
         />
       ) : icon ? (
         <div className={`w-12 h-12 rounded-xl bg-[#f5efe9] flex items-center justify-center shrink-0 text-[#8c7768] ${faded}`}>{icon}</div>
       ) : null}
-      <div className="flex-1 min-w-0">
+      <div className={`flex-1 min-w-0 ${image ? 'py-3' : ''}`}>
         <span className={`font-serif text-lg text-[#332f2c] block group-hover:text-[#8c7768] transition-colors leading-tight ${faded}`}>
           {title}
         </span>
@@ -146,10 +147,14 @@ function Choice({
           </span>
         )}
         {meta && !comingSoon && (
-          <span className="block text-[10px] text-[#a3968e] uppercase tracking-wider font-semibold mt-1.5">{meta}</span>
+          <span className="block text-xs text-[#6d6259] uppercase tracking-wider font-semibold mt-1.5">{meta}</span>
         )}
       </div>
-      {!comingSoon && <ChevronRight className="w-5 h-5 text-[#c5bcb1] group-hover:text-[#8c7768] transition-colors shrink-0" />}
+      {!comingSoon && (
+        <ChevronRight
+          className={`w-5 h-5 text-[#c5bcb1] group-hover:text-[#8c7768] transition-colors shrink-0 ${image ? 'hidden sm:block' : ''}`}
+        />
+      )}
     </button>
   );
 }
@@ -424,7 +429,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
         return (
           <>
             <Question title="Want to add a design?" sub="Tap one to add, or keep it straight parting." />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               {designs.map((d) => (
                 <button
                   key={d.id}
@@ -436,23 +441,23 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
                       src={d.image}
                       alt={`${d.name} design`}
                       loading="lazy"
-                      className="w-full h-full object-cover scale-130"
-                      style={{ objectPosition: d.focus, transformOrigin: d.focus }}
+                      className="w-full h-full object-cover"
                     />
                   </span>
                   <span className="block px-3 pt-2 font-serif text-base text-[#332f2c] group-hover:text-[#8c7768]">{d.name}</span>
-                  <span className="block px-3 pb-3 text-[10px] uppercase tracking-wider font-semibold text-[#a3968e]">
+                  <span className="block px-3 pb-3 text-xs uppercase tracking-wider font-semibold text-[#6d6259]">
                     +{money(d.price, d.pricePlus)}
                   </span>
                 </button>
               ))}
+              {/* Sits next to the fifth photo, so the grid has no gap. */}
+              <button
+                onClick={() => answer({ design: 'none' })}
+                className="border border-[#e5dfd6] hover:border-[#8c7768] bg-white rounded-2xl px-3 sm:px-4 py-4 text-[11px] sm:text-xs leading-relaxed uppercase tracking-[0.12em] sm:tracking-[0.18em] font-semibold text-[#8c7768] transition-all active:scale-[0.98]"
+              >
+                No design, keep the parting straight
+              </button>
             </div>
-            <button
-              onClick={() => answer({ design: 'none' })}
-              className="mt-4 w-full border border-[#e5dfd6] hover:border-[#8c7768] bg-white rounded-full py-3.5 text-xs uppercase tracking-[0.18em] font-semibold text-[#8c7768] transition-all"
-            >
-              No design, keep the parting straight
-            </button>
           </>
         );
 

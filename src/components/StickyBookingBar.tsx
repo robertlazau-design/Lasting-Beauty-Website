@@ -65,10 +65,10 @@ export function StickyBookingBar({ onOpenBooking }: StickyBookingBarProps) {
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 relative" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] sm:text-[11px] font-semibold text-white tracking-wider uppercase truncate">
+                <p className="text-[10px] sm:text-[11px] font-semibold text-white tracking-wider uppercase leading-tight sm:truncate">
                   Accepting Appointments
                 </p>
-                <p className="text-[9px] text-[#c5bcb1] tracking-wide truncate">
+                <p className="hidden sm:block text-[9px] text-[#c5bcb1] tracking-wide truncate">
                   Happy Valley, OR (Suite 109) • Ages 5+
                 </p>
               </div>

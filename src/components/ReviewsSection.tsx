@@ -297,7 +297,7 @@ export function ReviewsSection({ onSelectService }: ReviewsSectionProps) {
             onTouchEnd={() => setTimeout(() => setIsPaused(false), 4000)}
           >
             {/* Decorative quotes */}
-            <Quote className="absolute top-6 left-6 w-10 h-10 text-[#e5dfd6] rotate-180 opacity-60 pointer-events-none" />
+            <Quote className="hidden sm:block absolute top-6 left-6 w-10 h-10 text-[#e5dfd6] rotate-180 opacity-60 pointer-events-none" />
             <Quote className="absolute bottom-6 right-6 w-10 h-10 text-[#e5dfd6] opacity-60 pointer-events-none" />
 
             <AnimatePresence mode="wait" custom={direction}>
@@ -382,8 +382,8 @@ export function ReviewsSection({ onSelectService }: ReviewsSectionProps) {
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            {/* Dot indicators — scrollable on mobile when many */}
-            <div className="flex items-center gap-1.5 max-w-[200px] sm:max-w-none overflow-x-auto scrollbar-hide px-1 py-1">
+            {/* Dot indicators, smaller on phones so all of them fit */}
+            <div className="flex items-center gap-1 sm:gap-1.5 px-1 py-1">
               {reviews.map((_, i) => (
                 <button
                   key={i}
@@ -391,8 +391,8 @@ export function ReviewsSection({ onSelectService }: ReviewsSectionProps) {
                   aria-label={`Go to review ${i + 1}`}
                   className={`rounded-full transition-all duration-400 shrink-0 ${
                     i === current
-                      ? 'w-6 h-2.5 bg-[#8c7768]'
-                      : 'w-2.5 h-2.5 bg-[#d2c7ba] hover:bg-[#b9ada2]'
+                      ? 'w-5 h-2 sm:w-6 sm:h-2.5 bg-[#8c7768]'
+                      : 'w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#d2c7ba] hover:bg-[#b9ada2]'
                   }`}
                 />
               ))}

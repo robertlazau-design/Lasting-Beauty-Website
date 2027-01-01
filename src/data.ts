@@ -17,12 +17,11 @@
 const gg = (token: string) => `https://lastingbeauty11.glossgenius.com/book?service_token=${token}`;
 
 /**
- * Asks about braid designs. Off for now: a GlossGenius link holds one service, so the only way to
- * add a design there is through the list of services.
- * Before turning it on, decide how Marissa finds out what was picked: the appointment card no longer
- * explains how to add it in GlossGenius (taken out at her request, Jan 1 2027).
+ * Asks about braid designs on cornrows. On since Jan 1 2027, at Robert's request.
+ * A GlossGenius link holds one service, so the booking itself doesn't carry the design, its price or
+ * its time yet. Sort that out when Marissa's GlossGenius update is done.
  */
-export const DESIGNS_OPEN: boolean = false;
+export const DESIGNS_OPEN: boolean = true;
 
 /* ── Types ── */
 
@@ -194,9 +193,9 @@ export const braidTypes: BraidTypeInfo[] = [
   {
     id: 'cornrows',
     name: 'Cornrows',
-    tagline: 'Tighter braids close to the scalp, braided straight back or a design.',
+    tagline: 'Tight braids, close to the scalp. Braided in rows or a design.',
     description:
-      'Cornrows are a versatile style braided close to the scalp, straight back. This service includes a shampoo, conditioning, and blow-dry.',
+      'Cornrows are a versatile style braided close to the scalp, straight back or in your desired design. This service includes a shampoo, conditioning, and blow-dry.',
     image: '/services/cornrows.webp',
   },
 ];
@@ -216,9 +215,9 @@ export const cornrowStyles: CornrowStyleInfo[] = [
   {
     id: 'full',
     name: 'Full head',
-    tagline: 'Cornrows all over, straight back.',
+    tagline: 'Full head braided in cornrows.',
     description:
-      'Cornrows are a versatile style braided close to the scalp, straight back. This service includes a shampoo, conditioning, and blow-dry.',
+      'Cornrows are a versatile style braided close to the scalp, straight back or in your desired design. This service includes a shampoo, conditioning, and blow-dry.',
     image: '/services/full-head.webp',
     countQuestion: 'How many braids are we doing?',
     counts: [
@@ -232,7 +231,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     name: 'Half cornrows',
     tagline: 'Up to 10 cornrows on half your head, the rest left out natural.',
     description:
-      'Half cornrows feature straight back braids, while the rest of your hair is left out and styled in its natural state. This service includes a shampoo and condition.',
+      'Half cornrows feature straight back or design braids, while the rest of your hair is left out and styled in its natural state. This service includes a shampoo and condition.',
     image: '/services/half-cornrows.webp',
     countQuestion: 'How many braids?',
     counts: [
@@ -261,8 +260,9 @@ export const cornrowStyles: CornrowStyleInfo[] = [
 const BRAID_DEPOSIT = 75;
 const DUTCH_DEPOSIT = 30;
 
-// Marissa wants the mask question after Dutch braids (Jan 1 2027). It shows once `withMaskUrl` is added here,
-// linking to a GlossGenius service for Dutch braids plus the mask ($75, 1h, with the prices below).
+// The Deep Conditioning Mask goes with Dutch braids and cornrows only, never another service (Jan 1 2027).
+// The question shows on each price below once `withMaskUrl` is added to it, linking to a GlossGenius
+// service for that style plus the mask ($20 and 15 minutes more).
 const dutchBraids: ByThickness = {
   thinMed: { name: 'Wash & Dutch Braids', price: 55, minutes: 45, deposit: DUTCH_DEPOSIT, bookingUrl: gg('1000f-6b9ffbe8-58eb-420e-ad8d-65f37b0087b3') },
   thick: { name: 'Wash & Dutch Braids', price: 75, minutes: 60, deposit: DUTCH_DEPOSIT, bookingUrl: gg('1000f-9441d7be-c297-4833-9ae4-bc34bdf7ae44') },
@@ -324,13 +324,13 @@ export const deepConditioning: AddOn & { description: string } = {
     'Give your hair an extra boost of moisture with a mask designed to add moisture and soften. It includes time under a heated dryer or steamer to help the treatment penetrate. Great before braids, especially if you struggle with dryness.',
 };
 
-/** `focus` is where the hair is in the photo, so the tile can zoom in on it. */
-export const designs: (AddOn & { id: DesignId; image: string; focus: string })[] = [
-  { id: 'pop-smoke', name: 'Pop Smoke', price: 10, minutes: 15, image: '/gallery/look-33.jpg', focus: '48% 38%' },
-  { id: 'zigzag', name: 'Zig Zag', price: 40, minutes: 20, image: '/gallery/look-15.jpg', focus: '48% 46%' },
-  { id: 'swirl', name: 'Swirl', price: 15, minutes: 20, image: '/gallery/look-13.jpg', focus: '52% 47%' },
-  { id: 'cross-over', name: 'Cross Over', price: 15, minutes: 20, image: '/gallery/look-10.jpg', focus: '50% 46%' },
-  { id: 'heart', name: 'Heart', price: 15, minutes: 20, image: '/gallery/look-02.jpg', focus: '45% 48%' },
+/** The photos are close crops of the gallery ones, so the parting shows. */
+export const designs: (AddOn & { id: DesignId; image: string })[] = [
+  { id: 'pop-smoke', name: 'Pop Smoke', price: 10, minutes: 15, image: '/services/design-pop-smoke.webp' },
+  { id: 'zigzag', name: 'Zig Zag', price: 40, minutes: 20, image: '/services/design-zigzag.webp' },
+  { id: 'swirl', name: 'Swirl', price: 15, minutes: 20, image: '/services/design-swirl.webp' },
+  { id: 'cross-over', name: 'Cross Over', price: 15, minutes: 20, image: '/services/design-cross-over.webp' },
+  { id: 'heart', name: 'Heart', price: 15, minutes: 20, image: '/services/design-heart.webp' },
 ];
 
 /* ── Main choices ── */

@@ -83,12 +83,9 @@ export default function App() {
           {/* Section heading */}
           <div className="text-center mb-12">
             <div className="w-16 h-[1px] bg-[#8c7768] mx-auto mb-6" />
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#332f2c] tracking-[0.06em] mb-3">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#332f2c] tracking-[0.06em]">
               FIND YOUR STYLE
             </h2>
-            <p className="text-[11px] uppercase tracking-[0.3em] text-[#8c7768] font-medium max-w-md mx-auto">
-              Answer a few quick questions, then pick your date
-            </p>
           </div>
 
           {/* Service Matcher Module */}
