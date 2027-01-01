@@ -7,5 +7,5 @@ export const SMS_URL = 'sms:+15034448565';
 /** Business email, as published on her Instagram. */
 export const EMAIL = 'lastingbeautycontact@gmail.com';
 
-// ASK MARISSA: Facebook page link. The icon stays hidden everywhere until this is filled in.
-export const FACEBOOK_URL = '';
+/** Her Facebook page. Leave it empty to hide the icon everywhere. */
+export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61554434185041';
