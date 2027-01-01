@@ -75,11 +75,8 @@ function isAnswered(step: StepId, a: Answers): boolean {
 
 /** A short, warm reaction to the answer just given. */
 function reactionFor(prev: Answers, next: Answers): string | undefined {
-  if (!prev.path && next.path === 'braids') return 'Braids it is.';
   if (!prev.visit && next.visit === 'new') return 'Welcome!';
   if (!prev.visit && next.visit === 'returning') return 'So good to see you again!';
-  if (!prev.braidType && next.braidType === 'dutch') return 'Dutch braids, perfect.';
-  if (!prev.braidType && next.braidType === 'cornrows') return "Cornrows, let's do it.";
   if (!prev.count && next.count) return 'Perfect.';
   if (prev.mask === undefined && next.mask) return 'Your hair is going to thank you.';
   if (prev.curlService === undefined && next.curlService) return 'Good choice.';
@@ -299,7 +296,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
               <Choice
                 onClick={() => answer({ visit: 'returning' })}
                 title="I'm a returning client"
-                sub="Returning clients can book any curly service."
+                sub="Curly services for returning clients."
                 icon={<ArrowRight className="w-5 h-5" />}
               />
             </div>

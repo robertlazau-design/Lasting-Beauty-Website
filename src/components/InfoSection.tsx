@@ -321,7 +321,7 @@ export function InfoSection() {
                 Please arrive with <span className="font-medium text-[#332f2c]">detangled hair</span>. If it isn't detangled, I won't have enough time for your service, and we'll need to reschedule with a 50% charge to your remaining balance after the deposit.
               </RequirementBullet>
               <RequirementBullet>
-                For <span className="font-medium text-[#332f2c]">curly cuts, the Curly Transformation and the Curly Experience</span>, come with clean hair, air-dried or diffused, worn down in its natural state. Please don't stretch it or put it in a ponytail, bun or braid beforehand.
+                For <span className="font-medium text-[#332f2c]">curly cuts and the Curly Transformation</span>, come with clean hair, air-dried or diffused, worn down in its natural state. Please don't stretch it or put it in a ponytail, bun or braid beforehand.
               </RequirementBullet>
               <RequirementBullet>
                 For <span className="font-medium text-[#332f2c]">braiding services</span>, hair must be 4 inches or longer. Arrive with it down, or in a bun, ponytail or 3-strand braid. No other styles (cornrows, twists, singles, etc.).

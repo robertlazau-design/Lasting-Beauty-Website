@@ -94,6 +94,8 @@ export interface CurlServiceInfo {
   visits: Visit[];
   /** How to arrive. */
   arrival: string;
+  /** Shows "Coming soon" and stops booking, whatever its hair thickness. Delete the line to open it again. */
+  comingSoon?: boolean;
 }
 
 const CURLY_ARRIVAL =
@@ -103,6 +105,7 @@ export const curlServices: CurlServiceInfo[] = [
   {
     id: 'new-client',
     name: 'New Client Curly Transformation',
+    comingSoon: true, // Marissa, Jan 1 2027
     tagline: 'The full experience: consultation, curly cut, deep treatment, styling, and a PDF routine to take home.',
     description:
       "Your appointment begins with a full consultation, with education throughout, so you leave feeling confident about your curls and how to take care of them. You'll receive a curly cut, followed by a detox shampoo and a deep treatment for your hair's specific needs. Then we move on to styling, with products chosen for your desired look, and finish with a hooded dryer or diffuser. To wrap up, I'll send you a PDF blueprint of the new routine we created together, with links to all my product recommendations.",
@@ -111,7 +114,8 @@ export const curlServices: CurlServiceInfo[] = [
   },
   {
     id: 'returning',
-    name: 'Returning Client Curly Experience',
+    name: 'Returning Client Curly Transformation',
+    comingSoon: true, // Marissa, Jan 1 2027
     tagline: 'Consultation, curly cut, deep treatment and styling.',
     description:
       "Your appointment begins with a full consultation, with education throughout, so you leave feeling confident about your curls and how to take care of them. You'll receive a curly cut, followed by a detox shampoo and a deep treatment for your hair's specific needs. Then we move on to styling, with products chosen for your desired look, and finish with a hooded dryer or diffuser.",
@@ -139,7 +143,7 @@ export const curlServices: CurlServiceInfo[] = [
 ];
 
 const NEW_CURLY = 'New Client Curly Transformation';
-const RETURNING_CURLY = 'Returning Client Curly Experience';
+const RETURNING_CURLY = 'Returning Client Curly Transformation';
 
 // Anything below without a bookingUrl says "Coming soon" until Marissa gives its time and it's set up in GlossGenius.
 const curlPrices: Record<CurlService, Record<Thickness, Bookable>> = {
@@ -190,8 +194,7 @@ export const braidTypes: BraidTypeInfo[] = [
   {
     id: 'cornrows',
     name: 'Cornrows',
-    // Marissa's wording ends in "straight back or a design". The design part waits until designs can be booked.
-    tagline: `Tighter braids close to the scalp, braided straight back${DESIGNS_OPEN ? ' or a design' : ''}.`,
+    tagline: 'Tighter braids close to the scalp, braided straight back or a design.',
     description:
       'Cornrows are a versatile style braided close to the scalp, straight back. This service includes a shampoo, conditioning, and blow-dry.',
     image: '/services/cornrows.webp',
@@ -365,7 +368,7 @@ function findService(a: Answers): Resolved | null {
   if (a.path === 'curls' && a.curlService && a.thickness) {
     const info = curlServices.find((s) => s.id === a.curlService)!;
     const service = curlPrices[a.curlService][a.thickness];
-    if (!service.bookingUrl) return null;
+    if (info.comingSoon || !service.bookingUrl) return null;
     return {
       service,
       detail: [],
@@ -428,10 +431,10 @@ export const serviceLinks: Record<string, Answers> = {
   'curl-transformation': { path: 'curls' },
   'curly-styling': { path: 'curls' },
   'consult-curly': { path: 'curls' },
-  'new-client-curly': { path: 'curls', visit: 'new', curlService: 'new-client' },
-  'returning-client-curly': { path: 'curls', visit: 'returning', curlService: 'returning' },
+  // These two and Dry Cut can't be booked yet, so their links open the list of curly services.
+  'new-client-curly': { path: 'curls', visit: 'new' },
+  'returning-client-curly': { path: 'curls', visit: 'returning' },
   'wash-n-go': { path: 'curls', curlService: 'wash-n-go' },
-  // Dry Cut can't be booked yet, so its old links open the returning client choices.
   'dry-cut': { path: 'curls', visit: 'returning' },
   // Braids
   braids: { path: 'braids' },

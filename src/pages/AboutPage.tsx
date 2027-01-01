@@ -9,7 +9,7 @@ import { ABOUT_PHOTO } from '../photos';
 
 // Marissa's own words, Jan 1 2027.
 const bio = [
-  "Hi, I'm Marissa, the heart behind Lasting Beauty! My passion for beauty and hairstyling goes beyond creating beautiful hairstyles; I love helping others embrace, understand, and care for their natural hair. I'm passionate about curly hair education, healthy hair practices, and creating an environment where everyone feels comfortable, confident, and cared for.",
+  "The heart behind Lasting Beauty! My passion for beauty and hairstyling goes beyond creating beautiful hairstyles; I love helping others embrace, understand, and care for their natural hair. I'm passionate about curly hair education, healthy hair practices, and creating an environment where everyone feels comfortable, confident, and cared for.",
   "Outside of the salon, I enjoy strength training, growing in my faith, and finding ways to become a better version of myself each day. My relationship with God is an important part of my life. Whether it's through fitness, faith, personal growth, or the connections I make with others, I strive to live a life centered around wellness, positivity, and intention. Ultimately, I believe beauty starts from within, and my hope is to leave a little encouragement and confidence with everyone I encounter.",
 ];
 
