@@ -406,7 +406,7 @@ export function InfoSection() {
                     >
                       {item.day}
                       {isToday && (
-                        <span className="ml-2 text-[9px] uppercase tracking-widest text-[#8c7768] font-semibold bg-[#8c7768]/10 px-2 py-0.5 rounded-full">
+                        <span data-edit-skip className="ml-2 text-[9px] uppercase tracking-widest text-[#8c7768] font-semibold bg-[#8c7768]/10 px-2 py-0.5 rounded-full">
                           Today
                         </span>
                       )}

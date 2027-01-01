@@ -1,0 +1,36 @@
+/* Only loaded with the edit link. The markings sit on the site itself, the panels are in Editor.tsx. */
+
+html.lb-editing {
+  --edit-bar: 4.5rem;
+}
+
+html.lb-editing body {
+  padding-bottom: var(--edit-bar);
+}
+
+/* iPhones only report taps on things that look tappable */
+html.lb-editing #root * {
+  cursor: pointer !important;
+}
+
+html.lb-editing [data-edit='changed'] {
+  outline: 2px dashed #d08a3c;
+  outline-offset: 3px;
+}
+
+html.lb-editing img[data-edit='changed'] {
+  outline-width: 4px;
+  outline-offset: -6px;
+}
+
+@media (hover: hover) {
+  html.lb-editing [data-edit='text']:hover,
+  html.lb-editing [data-edit='photo']:hover {
+    outline: 1.5px dashed #8c7768;
+    outline-offset: 3px;
+  }
+
+  html.lb-editing [data-edit='photo']:hover {
+    outline-offset: -4px;
+  }
+}

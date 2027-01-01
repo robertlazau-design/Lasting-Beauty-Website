@@ -55,7 +55,7 @@ export function StickyBookingBar({ onOpenBooking }: StickyBookingBarProps) {
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: 80, opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md pointer-events-auto"
+          className="fixed bottom-[calc(1.25rem+var(--edit-bar,0px))] left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md pointer-events-auto"
         >
           <div className="bg-[#2a2522]/95 backdrop-blur-md text-[#f5efe9] border border-[#8c7768]/60 shadow-[0_10px_35px_rgba(0,0,0,0.3)] rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3">
             {/* Left label & status */}

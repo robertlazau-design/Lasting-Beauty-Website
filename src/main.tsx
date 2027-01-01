@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import App from './App.tsx';
 import { GalleryPage } from './pages/GalleryPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
+import { isEditing } from './editor/link.ts';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -17,3 +18,6 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>,
 );
+
+// Marissa's private edit link (see editor/link.ts)
+if (isEditing()) import('./editor/Editor.tsx').then(({ startEditor }) => startEditor());
