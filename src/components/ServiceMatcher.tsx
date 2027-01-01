@@ -8,11 +8,13 @@ import {
   type Answers,
   type CurlService,
   type Thickness,
+  type AddOn,
   mainPaths,
   curlServices,
   braidTypes,
   cornrowStyles,
   designs,
+  deepWash,
   deepConditioning,
   silkPressInfo,
   resolve,
@@ -36,6 +38,7 @@ type StepId =
   | 'cornrowStyle'
   | 'count'
   | 'design'
+  | 'deepWash'
   | 'mask'
   | 'beachy'
   | 'card';
@@ -48,11 +51,10 @@ function stepsFor(a: Answers): StepId[] {
     steps.push('braidType', 'thickness');
     if (a.braidType === 'cornrows') steps.push('cornrowStyle', 'count');
     if (DESIGNS_OPEN && a.braidType === 'cornrows') steps.push('design');
+    steps.push('deepWash', 'mask');
   } else if (a.path === 'silk') {
     steps.push('thickness', 'beachy');
   }
-  // Only services with their own "plus mask" calendar link ask about it.
-  if (resolve(a)?.service.withMaskUrl) steps.push('mask');
   steps.push('card');
   return steps;
 }
@@ -67,6 +69,7 @@ function isAnswered(step: StepId, a: Answers): boolean {
     case 'cornrowStyle': return !!a.cornrowStyle;
     case 'count': return !!a.count;
     case 'design': return a.design !== undefined;
+    case 'deepWash': return a.deepWash !== undefined;
     case 'mask': return a.mask !== undefined;
     case 'beachy': return a.beachy !== undefined;
     case 'card': return false;
@@ -77,7 +80,6 @@ function isAnswered(step: StepId, a: Answers): boolean {
 function reactionFor(prev: Answers, next: Answers): string | undefined {
   if (!prev.visit && next.visit === 'new') return 'Welcome!';
   if (!prev.visit && next.visit === 'returning') return 'So good to see you again!';
-  if (prev.mask === undefined && next.mask) return 'Your hair is going to thank you.';
   if (prev.curlService === undefined && next.curlService) return 'Good choice.';
   return undefined;
 }
@@ -156,6 +158,43 @@ function Choice({
         />
       )}
     </button>
+  );
+}
+
+/** Yes or no to one add-on, with what it is, its price and its time. */
+function AddOnQuestion({
+  title,
+  addOn,
+  onAnswer,
+}: {
+  title: string;
+  addOn: AddOn & { description: string };
+  onAnswer: (yes: boolean) => void;
+}) {
+  return (
+    <>
+      <Question title={title} sub={addOn.description} />
+      <div className="bg-white border border-[#e5dfd6] rounded-2xl p-4 mb-4 flex items-center justify-between">
+        <span className="font-serif text-lg text-[#332f2c] leading-tight">{addOn.name}</span>
+        <span className="shrink-0 pl-3 text-xs font-semibold text-[#6d6259]">
+          {[`+${money(addOn.price, addOn.pricePlus)}`, formatMinutes(addOn.minutes)].filter(Boolean).join(' · ')}
+        </span>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <button
+          onClick={() => onAnswer(true)}
+          className="bg-[#8c7768] hover:bg-[#726155] text-white rounded-full py-4 text-xs uppercase tracking-[0.18em] font-semibold transition-all active:scale-95"
+        >
+          Yes, add it
+        </button>
+        <button
+          onClick={() => onAnswer(false)}
+          className="bg-white border border-[#e5dfd6] hover:border-[#8c7768] text-[#8c7768] rounded-full py-4 text-xs uppercase tracking-[0.18em] font-semibold transition-all active:scale-95"
+        >
+          No thanks
+        </button>
+      </div>
+    </>
   );
 }
 
@@ -461,32 +500,12 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
           </>
         );
 
+      // Comes before the mask, at Marissa's request.
+      case 'deepWash':
+        return <AddOnQuestion title="Does your hair need a deep wash first?" addOn={deepWash} onAnswer={(yes) => answer({ deepWash: yes })} />;
+
       case 'mask':
-        return (
-          <>
-            <Question title="Want to treat your hair a little extra?" sub={deepConditioning.description} />
-            <div className="bg-white border border-[#e5dfd6] rounded-2xl p-4 mb-4 flex items-center justify-between">
-              <span className="font-serif text-lg text-[#332f2c]">{deepConditioning.name}</span>
-              <span className="shrink-0 pl-3 text-xs font-semibold text-[#8c7768]">
-                +{money(deepConditioning.price)} · {formatMinutes(deepConditioning.minutes)}
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                onClick={() => answer({ mask: true })}
-                className="bg-[#8c7768] hover:bg-[#726155] text-white rounded-full py-4 text-xs uppercase tracking-[0.18em] font-semibold transition-all active:scale-95"
-              >
-                Yes, add it
-              </button>
-              <button
-                onClick={() => answer({ mask: false })}
-                className="bg-white border border-[#e5dfd6] hover:border-[#8c7768] text-[#8c7768] rounded-full py-4 text-xs uppercase tracking-[0.18em] font-semibold transition-all active:scale-95"
-              >
-                No thanks
-              </button>
-            </div>
-          </>
-        );
+        return <AddOnQuestion title="Want to treat your hair a little extra?" addOn={deepConditioning} onAnswer={(yes) => answer({ mask: yes })} />;
 
       case 'beachy':
         return (

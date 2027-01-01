@@ -44,6 +44,7 @@ export interface Answers {
   cornrowStyle?: CornrowStyle;
   count?: string;
   design?: DesignId | 'none';
+  deepWash?: boolean;
   mask?: boolean;
   beachy?: boolean;
 }
@@ -59,14 +60,9 @@ export interface Bookable {
   deposit: number;
   /** Leave out until it has its own GlossGenius service. The site shows it as "Coming soon" until then. */
   bookingUrl?: string;
-  /**
-   * Link to a GlossGenius service that is this one plus the Deep Conditioning Mask, with the mask's
-   * price and time added in. The site only asks about the mask when this is here.
-   */
-  withMaskUrl?: string;
 }
 
-/** Braids cost the same for thick hair until `thick` is filled in, with its own GlossGenius service. */
+/** Braids cost the same for thick hair until `thick` is filled in. */
 interface ByThickness {
   thinMed: Bookable;
   thick?: Bookable;
@@ -255,29 +251,32 @@ export const cornrowStyles: CornrowStyleInfo[] = [
 ];
 
 // ASK MARISSA: braid prices and times aren't in her Dec 22 notes. These are the site's numbers,
-// and GlossGenius now matches them. Dutch braids for thick hair came from Robert, Jan 1 2027.
+// and GlossGenius now matches them. Thick hair prices came on Jan 1 2027: Dutch braids from Robert,
+// full head cornrows from Marissa. Half cornrows don't have any yet.
 // To give thick hair its own price, add `thick: { ...same fields }` next to `thinMed`.
 const BRAID_DEPOSIT = 75;
 const DUTCH_DEPOSIT = 30;
 
-// The Deep Conditioning Mask goes with Dutch braids and cornrows only, never another service (Jan 1 2027).
-// The question shows on each price below once `withMaskUrl` is added to it, linking to a GlossGenius
-// service for that style plus the mask ($20 and 15 minutes more).
 const dutchBraids: ByThickness = {
   thinMed: { name: 'Wash & Dutch Braids', price: 55, minutes: 45, deposit: DUTCH_DEPOSIT, bookingUrl: gg('1000f-6b9ffbe8-58eb-420e-ad8d-65f37b0087b3') },
   thick: { name: 'Wash & Dutch Braids', price: 75, minutes: 60, deposit: DUTCH_DEPOSIT, bookingUrl: gg('1000f-9441d7be-c297-4833-9ae4-bc34bdf7ae44') },
 };
 
+// Thick hair full head cornrows use the thin - medium links for now, so GlossGenius still shows the lower
+// price and shorter time. Swap in their own links when Marissa has added them there.
 const cornrowPrices: Record<CornrowStyle, Record<string, ByThickness>> = {
   full: {
     '4': {
       thinMed: { name: '4 Straight Back', price: 150, minutes: 135, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-bbb08f4e-6cdb-4c8e-bc93-12139dfbfb3b') },
+      thick: { name: '4 Straight Back', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-bbb08f4e-6cdb-4c8e-bc93-12139dfbfb3b') },
     },
     '6': {
       thinMed: { name: '6 Straight Back', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-de17df46-bf67-4900-8b29-f20d696978a8') },
+      thick: { name: '6 Straight Back', price: 225, minutes: 180, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-de17df46-bf67-4900-8b29-f20d696978a8') },
     },
     '8': {
       thinMed: { name: '8 Straight Back', price: 225, minutes: 180, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4b449ca2-6ab7-4442-a30e-7e332d42ef44') },
+      thick: { name: '8 Straight Back', price: 262, minutes: 210, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4b449ca2-6ab7-4442-a30e-7e332d42ef44') },
     },
   },
   half: {
@@ -315,6 +314,16 @@ const silkPress: Partial<Record<Thickness, Bookable>> = {
 };
 
 /* ── Add-ons (prices from her Dec 22 notes, design times from her GlossGenius page, mask time from her Jan 1 edits) ── */
+
+// Deep Wash and the Deep Conditioning Mask go with Dutch braids and cornrows only, never another service
+// (Jan 1 2027). Like the designs, they aren't part of the GlossGenius booking yet.
+export const deepWash: AddOn & { description: string } = {
+  name: 'Deep Wash for Buildup',
+  price: 40,
+  minutes: 30,
+  description:
+    'This service includes a detoxifying steam treatment and is designed for clients that deal with excess, stubborn buildup. If this service is for you, please add it on to ensure clean braids.',
+};
 
 export const deepConditioning: AddOn & { description: string } = {
   name: 'Deep Conditioning Mask',
@@ -355,14 +364,9 @@ export interface Resolved {
 
 /** The appointment for these answers, or null if it can't be booked yet. */
 export function resolve(a: Answers): Resolved | null {
-  const found = findService(a);
-  if (!a.mask || !found?.service.withMaskUrl) return found;
-  const { service, addOns } = found;
-  return { ...found, service: { ...service, bookingUrl: service.withMaskUrl }, addOns: [deepConditioning, ...addOns] };
-}
-
-function findService(a: Answers): Resolved | null {
   const addOns: AddOn[] = [];
+  if (a.path === 'braids' && a.deepWash) addOns.push(deepWash);
+  if (a.path === 'braids' && a.mask) addOns.push(deepConditioning);
   const design = a.design && a.design !== 'none' ? designs.find((d) => d.id === a.design) : undefined;
   if (design) addOns.push(design);
 
