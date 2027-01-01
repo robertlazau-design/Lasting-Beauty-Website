@@ -8,14 +8,19 @@
 /* ── GlossGenius links ── */
 
 /**
- * General GlossGenius booking page. Used until a service has its own link.
+ * Marissa wants clients to see only the calendar in GlossGenius, never its list of services.
  *
- * Each link below goes to one GlossGenius service with a single price and no options, so the
- * client lands right on the calendar. A service with options opens the full menu first.
+ * Each link goes to one GlossGenius service with a single price and no options, so the client
+ * lands right on the calendar. A service with options, or a link without a service, opens the list.
  * Keep name, price, time and deposit here the same as in GlossGenius.
  */
-export const GG_BOOK = 'https://lastingbeauty11.glossgenius.com/book';
-const gg = (token: string) => `${GG_BOOK}?service_token=${token}`;
+const gg = (token: string) => `https://lastingbeauty11.glossgenius.com/book?service_token=${token}`;
+
+/**
+ * Asks about braid designs and the deep conditioning mask. Off for now: a GlossGenius link holds
+ * one service, so the only way to add these there is through the list of services.
+ */
+export const ADD_ONS_OPEN: boolean = false;
 
 /* ── Types ── */
 
@@ -51,7 +56,8 @@ export interface Bookable {
   /** Minutes. Leave out when Marissa hasn't given a time yet (the site hides it). */
   minutes?: number;
   deposit: number;
-  bookingUrl: string;
+  /** Leave out until it has its own GlossGenius service. The site hides it until then. */
+  bookingUrl?: string;
 }
 
 export interface AddOn {
@@ -102,7 +108,7 @@ export const curlServices: CurlServiceInfo[] = [
     name: 'Wash n Go',
     tagline: 'A wash and style, no cut.',
     description:
-      "Your appointment begins with a wash, plus a deep condition if you'd like to add it to your service. Then we style with products chosen for your desired look and finish with a diffuser or hooded dryer.",
+      "Your appointment begins with a wash. Then we style with products chosen for your desired look and finish with a diffuser or hooded dryer.",
     visits: ['new', 'returning'],
     arrival: 'Please come with detangled hair.',
   },
@@ -120,7 +126,7 @@ export const curlServices: CurlServiceInfo[] = [
 const NEW_CURLY = 'New Client Curly Transformation';
 const RETURNING_CURLY = 'Returning Client Curly Experience';
 
-// Every GG_BOOK below still needs its own GlossGenius service. They're waiting on Marissa's times.
+// Anything below without a bookingUrl is hidden until Marissa gives its time and it's set up in GlossGenius.
 const curlPrices: Record<CurlService, Record<Thickness, Bookable>> = {
   'new-client': {
     thinMed: { name: NEW_CURLY, price: 290, minutes: 210, deposit: 100, bookingUrl: gg('1000f-1de91401-5ced-428f-a399-4ea95a5df8db') },
@@ -136,14 +142,14 @@ const curlPrices: Record<CurlService, Record<Thickness, Bookable>> = {
   'wash-n-go': {
     thinMed: { name: 'Wash n Go', price: 150, minutes: 105, deposit: 50, bookingUrl: gg('1000f-f57055a4-1a57-4a26-8935-bf6ec74ee60e') },
     // ASK MARISSA: times for thick and sides shaved.
-    thick: { name: 'Wash n Go', price: 175, deposit: 50, bookingUrl: GG_BOOK },
-    sides: { name: 'Wash n Go', price: 100, deposit: 50, bookingUrl: GG_BOOK },
+    thick: { name: 'Wash n Go', price: 175, deposit: 50 },
+    sides: { name: 'Wash n Go', price: 100, deposit: 50 },
   },
   'dry-cut': {
     // ASK MARISSA: times.
-    thinMed: { name: 'Dry Cut', price: 100, deposit: 50, bookingUrl: GG_BOOK },
-    thick: { name: 'Dry Cut', price: 120, deposit: 50, bookingUrl: GG_BOOK },
-    sides: { name: 'Dry Cut', price: 100, deposit: 50, bookingUrl: GG_BOOK },
+    thinMed: { name: 'Dry Cut', price: 100, deposit: 50 },
+    thick: { name: 'Dry Cut', price: 120, deposit: 50 },
+    sides: { name: 'Dry Cut', price: 100, deposit: 50 },
   },
 };
 
@@ -169,9 +175,9 @@ export const braidTypes: BraidTypeInfo[] = [
   {
     id: 'cornrows',
     name: 'Cornrows',
-    tagline: 'More, smaller braids close to the scalp, straight back or your own design.',
+    tagline: 'More, smaller braids close to the scalp, straight back.',
     description:
-      'Cornrows are a versatile style braided close to the scalp, straight back or in your desired design. This service includes a shampoo, conditioning, and blow-dry.',
+      'Cornrows are a versatile style braided close to the scalp, straight back. This service includes a shampoo, conditioning, and blow-dry.',
     image: '/gallery/look-07.jpg',
   },
 ];
@@ -191,9 +197,9 @@ export const cornrowStyles: CornrowStyleInfo[] = [
   {
     id: 'full',
     name: 'Full head',
-    tagline: 'Cornrows all over, straight back or a design.',
+    tagline: 'Cornrows all over, straight back.',
     description:
-      'Cornrows are a versatile style braided close to the scalp, straight back or in your desired design. This service includes a shampoo, conditioning, and blow-dry.',
+      'Cornrows are a versatile style braided close to the scalp, straight back. This service includes a shampoo, conditioning, and blow-dry.',
     image: '/gallery/look-28.jpg',
     countQuestion: 'How many braids are we doing?',
     counts: [
@@ -207,7 +213,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     name: 'Half cornrows',
     tagline: 'Up to 10 cornrows on half your head, the rest left out natural.',
     description:
-      'Half cornrows feature straight back or design braids, while the rest of your hair is left out and styled in its natural state. This service includes a shampoo and condition.',
+      'Half cornrows feature straight back braids, while the rest of your hair is left out and styled in its natural state. This service includes a shampoo and condition.',
     image: '/gallery/look-27.jpg',
     countQuestion: 'How many braids up top?',
     counts: [
@@ -319,8 +325,10 @@ export function resolve(a: Answers): Resolved | null {
 
   if (a.path === 'curls' && a.curlService && a.thickness) {
     const info = curlServices.find((s) => s.id === a.curlService)!;
+    const service = curlPrices[a.curlService][a.thickness];
+    if (!service.bookingUrl) return null;
     return {
-      service: curlPrices[a.curlService][a.thickness],
+      service,
       detail: [],
       description: info.description,
       addOns,
@@ -384,7 +392,8 @@ export const serviceLinks: Record<string, Answers> = {
   'new-client-curly': { path: 'curls', visit: 'new', curlService: 'new-client' },
   'returning-client-curly': { path: 'curls', visit: 'returning', curlService: 'returning' },
   'wash-n-go': { path: 'curls', curlService: 'wash-n-go' },
-  'dry-cut': { path: 'curls', visit: 'returning', curlService: 'dry-cut' },
+  // Dry Cut is hidden for now, so its old links open the returning client choices.
+  'dry-cut': { path: 'curls', visit: 'returning' },
   // Braids
   braids: { path: 'braids' },
   'wash-dutch': { path: 'braids', braidType: 'dutch' },

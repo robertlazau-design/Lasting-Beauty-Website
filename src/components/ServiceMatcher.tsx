@@ -4,7 +4,9 @@ import { useState, useEffect, type ReactNode } from 'react';
 import { motion, AnimatePresence, type PanInfo } from 'motion/react';
 import { ChevronRight, ArrowLeft, ArrowRight, Copy, Check, MapPin, Sparkles, Clock, Scissors } from 'lucide-react';
 import {
+  ADD_ONS_OPEN,
   type Answers,
+  type CurlService,
   type Thickness,
   mainPaths,
   curlServices,
@@ -42,11 +44,12 @@ function stepsFor(a: Answers): StepId[] {
   const steps: StepId[] = ['path'];
   if (a.path === 'curls') {
     steps.push('visit', 'curlService', 'thickness');
-    if (a.curlService === 'wash-n-go') steps.push('mask');
+    if (ADD_ONS_OPEN && a.curlService === 'wash-n-go') steps.push('mask');
   } else if (a.path === 'braids') {
     steps.push('braidType', 'thickness');
-    if (a.braidType === 'cornrows') steps.push('cornrowStyle', 'count', 'design');
-    steps.push('mask');
+    if (a.braidType === 'cornrows') steps.push('cornrowStyle', 'count');
+    if (ADD_ONS_OPEN && a.braidType === 'cornrows') steps.push('design');
+    if (ADD_ONS_OPEN) steps.push('mask');
   } else if (a.path === 'silk') {
     steps.push('thickness', 'beachy');
   }
@@ -168,6 +171,9 @@ function Strands({ n }: { n: number }) {
     </svg>
   );
 }
+
+/** "Thin - medium" on a tile, "thin to medium hair" in a sentence. */
+const hairWords = (label: string) => `${label.replace(' - ', ' to ')} hair`;
 
 const THICKNESS: { id: Thickness; label: string; sub: string; icon: ReactNode }[] = [
   {
@@ -297,12 +303,18 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
         );
 
       case 'curlService': {
-        const options = curlServices.filter((s) => !answers.visit || s.visits.includes(answers.visit));
-        const fromPrice = (id: string) => {
-          const prices = THICKNESS.map(
-            (t) => resolve({ path: 'curls', curlService: id as Answers['curlService'], thickness: t.id })!.service.price,
-          );
-          return Math.min(...prices);
+        // Only what has its own calendar link, so nobody ends up in the GlossGenius list of services.
+        const bookable = (id: CurlService) =>
+          THICKNESS.flatMap((t) => {
+            const r = resolve({ path: 'curls', curlService: id, thickness: t.id });
+            return r ? [{ label: t.label, price: r.service.price }] : [];
+          });
+        const options = curlServices.filter(
+          (s) => (!answers.visit || s.visits.includes(answers.visit)) && bookable(s.id).length > 0,
+        );
+        const priceLine = (id: CurlService) => {
+          const found = bookable(id);
+          return found.length === 1 ? `${money(found[0].price)} · ${hairWords(found[0].label)}` : `From ${money(Math.min(...found.map((f) => f.price)))}`;
         };
         return (
           <>
@@ -316,7 +328,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
                   onClick={() => answer({ curlService: s.id })}
                   title={s.name}
                   sub={s.tagline}
-                  meta={`From $${fromPrice(s.id)}${s.id === 'dry-cut' ? ' · Returning clients only' : ''}`}
+                  meta={`${priceLine(s.id)}${s.id === 'dry-cut' ? ' · Returning clients only' : ''}`}
                 />
               ))}
             </div>
@@ -333,7 +345,11 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
           <>
             <Question
               title="Tell me about your hair"
-              sub="Not sure? Pick your best guess."
+              sub={
+                options.length > 1
+                  ? 'Not sure? Pick your best guess.'
+                  : `Online booking for this one is open for ${hairWords(options[0]?.label ?? '').toLowerCase()} right now.`
+              }
             />
             <div className="flex flex-col gap-3">
               {options.map((t) => {
