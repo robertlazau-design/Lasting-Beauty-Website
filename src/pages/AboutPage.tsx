@@ -7,10 +7,10 @@ import { WhySection } from '../components/WhySection';
 import { Footer } from '../components/Footer';
 import { ABOUT_PHOTO } from '../photos';
 
-// ASK MARISSA: her own description goes here. This draft only uses facts from her booking page and service list.
+// Marissa's own words, Jan 1 2027.
 const bio = [
-  "I'm a natural hairstylist in Happy Valley, OR, and I specialize in curls, braids and silk presses for ages 5 and up.",
-  "For curls and silk presses, we start with a consultation about your hair and what it needs. I share what I know as we go, so you leave feeling confident about how to take care of it.",
+  "Hi, I'm Marissa, the heart behind Lasting Beauty! My passion for beauty and hairstyling goes beyond creating beautiful hairstyles; I love helping others embrace, understand, and care for their natural hair. I'm passionate about curly hair education, healthy hair practices, and creating an environment where everyone feels comfortable, confident, and cared for.",
+  "Outside of the salon, I enjoy strength training, growing in my faith, and finding ways to become a better version of myself each day. My relationship with God is an important part of my life. Whether it's through fitness, faith, personal growth, or the connections I make with others, I strive to live a life centered around wellness, positivity, and intention. Ultimately, I believe beauty starts from within, and my hope is to leave a little encouragement and confidence with everyone I encounter.",
 ];
 
 export function AboutPage() {
@@ -51,7 +51,7 @@ export function AboutPage() {
               <span className="block font-serif text-3xl sm:text-4xl lg:text-5xl tracking-[0.06em]">ABOUT</span>{' '}
               <span className="block font-script text-5xl sm:text-6xl lg:text-7xl text-[#8c7768] leading-tight">Lasting Beauty</span>
             </h1>
-            <p className="font-serif text-xl sm:text-2xl text-[#332f2c] mb-4">Hi, I'm Marissa.</p>
+            <p className="font-serif text-xl sm:text-2xl text-[#332f2c] mb-4">Hi, my name is Marissa.</p>
             {bio.map((paragraph) => (
               <p key={paragraph} className="text-base text-[#6d6259] leading-relaxed mb-4">
                 {paragraph}

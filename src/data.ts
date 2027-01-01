@@ -17,10 +17,12 @@
 const gg = (token: string) => `https://lastingbeauty11.glossgenius.com/book?service_token=${token}`;
 
 /**
- * Asks about braid designs and the deep conditioning mask. Off for now: a GlossGenius link holds
- * one service, so the only way to add these there is through the list of services.
+ * Asks about braid designs. Off for now: a GlossGenius link holds one service, so the only way to
+ * add a design there is through the list of services.
+ * Before turning it on, decide how Marissa finds out what was picked: the appointment card no longer
+ * explains how to add it in GlossGenius (taken out at her request, Jan 1 2027).
  */
-export const ADD_ONS_OPEN: boolean = false;
+export const DESIGNS_OPEN: boolean = false;
 
 /* ── Types ── */
 
@@ -56,9 +58,22 @@ export interface Bookable {
   /** Minutes. Leave out when Marissa hasn't given a time yet (the site hides it). */
   minutes?: number;
   deposit: number;
-  /** Leave out until it has its own GlossGenius service. The site hides it until then. */
+  /** Leave out until it has its own GlossGenius service. The site shows it as "Coming soon" until then. */
   bookingUrl?: string;
+  /**
+   * Link to a GlossGenius service that is this one plus the Deep Conditioning Mask, with the mask's
+   * price and time added in. The site only asks about the mask when this is here.
+   */
+  withMaskUrl?: string;
 }
+
+/** Braids cost the same for thick hair until `thick` is filled in, with its own GlossGenius service. */
+interface ByThickness {
+  thinMed: Bookable;
+  thick?: Bookable;
+}
+
+const forHair = (prices: ByThickness, t: Thickness) => (t === 'thick' && prices.thick) || prices.thinMed;
 
 export interface AddOn {
   name: string;
@@ -126,7 +141,7 @@ export const curlServices: CurlServiceInfo[] = [
 const NEW_CURLY = 'New Client Curly Transformation';
 const RETURNING_CURLY = 'Returning Client Curly Experience';
 
-// Anything below without a bookingUrl is hidden until Marissa gives its time and it's set up in GlossGenius.
+// Anything below without a bookingUrl says "Coming soon" until Marissa gives its time and it's set up in GlossGenius.
 const curlPrices: Record<CurlService, Record<Thickness, Bookable>> = {
   'new-client': {
     thinMed: { name: NEW_CURLY, price: 290, minutes: 210, deposit: 100, bookingUrl: gg('1000f-1de91401-5ced-428f-a399-4ea95a5df8db') },
@@ -175,7 +190,8 @@ export const braidTypes: BraidTypeInfo[] = [
   {
     id: 'cornrows',
     name: 'Cornrows',
-    tagline: 'More, smaller braids close to the scalp, straight back.',
+    // Marissa's wording ends in "straight back or a design". The design part waits until designs can be booked.
+    tagline: `Tighter braids close to the scalp, braided straight back${DESIGNS_OPEN ? ' or a design' : ''}.`,
     description:
       'Cornrows are a versatile style braided close to the scalp, straight back. This service includes a shampoo, conditioning, and blow-dry.',
     image: '/gallery/look-07.jpg',
@@ -203,9 +219,9 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     image: '/gallery/look-28.jpg',
     countQuestion: 'How many braids are we doing?',
     counts: [
-      { id: '4', label: '4 braids', hint: 'Bigger, bolder rows' },
+      { id: '4', label: '4 braids' },
       { id: '6', label: '6 braids' },
-      { id: '8', label: '8 braids', hint: 'Smaller, sleeker rows' },
+      { id: '8', label: '8 braids' },
     ],
   },
   {
@@ -215,10 +231,10 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     description:
       'Half cornrows feature straight back braids, while the rest of your hair is left out and styled in its natural state. This service includes a shampoo and condition.',
     image: '/gallery/look-27.jpg',
-    countQuestion: 'How many braids up top?',
+    countQuestion: 'How many braids?',
     counts: [
-      { id: '4-6', label: '4 to 6 braids' },
-      { id: '8-10', label: '8 to 10 braids' },
+      { id: '4-6', label: '4 - 6 braids' },
+      { id: '8-10', label: '8 - 10 braids' },
     ],
   },
   {
@@ -227,7 +243,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     tagline: 'Cornrows on one half, individual braids on the other.',
     description:
       'Cornrows braided on half the head, and individual braids with box-style parting on the other half. This service includes a shampoo and condition.',
-    countQuestion: 'How big do you want your singles?',
+    countQuestion: 'What size would you like your single braids?',
     counts: [
       { id: 'smedium', label: 'Smedium singles', hint: 'Between small and medium' },
       { id: 'large', label: 'Large singles' },
@@ -237,30 +253,43 @@ export const cornrowStyles: CornrowStyleInfo[] = [
 
 // ASK MARISSA: braid prices and times aren't in her Dec 22 notes. These are the site's numbers,
 // and GlossGenius now matches them.
+// To give thick hair its own price, add `thick: { ...same fields }` next to `thinMed`.
 const BRAID_DEPOSIT = 75;
 const DUTCH_DEPOSIT = 30;
 
-const dutchBraids: Bookable = {
-  name: 'Wash & Dutch Braids',
-  price: 55,
-  minutes: 45,
-  deposit: DUTCH_DEPOSIT,
-  bookingUrl: gg('1000f-6b9ffbe8-58eb-420e-ad8d-65f37b0087b3'),
+// Marissa wants the mask question after Dutch braids (Jan 1 2027). It shows once `withMaskUrl` is added here,
+// linking to a GlossGenius service for Dutch braids plus the mask ($75, 1h, with the prices below).
+const dutchBraids: ByThickness = {
+  thinMed: { name: 'Wash & Dutch Braids', price: 55, minutes: 45, deposit: DUTCH_DEPOSIT, bookingUrl: gg('1000f-6b9ffbe8-58eb-420e-ad8d-65f37b0087b3') },
 };
 
-const cornrowPrices: Record<CornrowStyle, Record<string, Bookable>> = {
+const cornrowPrices: Record<CornrowStyle, Record<string, ByThickness>> = {
   full: {
-    '4': { name: '4 Straight Back', price: 150, minutes: 135, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-bbb08f4e-6cdb-4c8e-bc93-12139dfbfb3b') },
-    '6': { name: '6 Straight Back', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-de17df46-bf67-4900-8b29-f20d696978a8') },
-    '8': { name: '8 Straight Back', price: 225, minutes: 180, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4b449ca2-6ab7-4442-a30e-7e332d42ef44') },
+    '4': {
+      thinMed: { name: '4 Straight Back', price: 150, minutes: 135, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-bbb08f4e-6cdb-4c8e-bc93-12139dfbfb3b') },
+    },
+    '6': {
+      thinMed: { name: '6 Straight Back', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-de17df46-bf67-4900-8b29-f20d696978a8') },
+    },
+    '8': {
+      thinMed: { name: '8 Straight Back', price: 225, minutes: 180, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4b449ca2-6ab7-4442-a30e-7e332d42ef44') },
+    },
   },
   half: {
-    '4-6': { name: '4-6 Half Cornrows', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4e70da91-9313-4a77-8295-3d3ee0b45844') },
-    '8-10': { name: '8-10 Half Cornrows', price: 262, minutes: 210, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-44e4a4b2-f9a8-40cf-bf63-fa12c5ca416e') },
+    '4-6': {
+      thinMed: { name: '4-6 Half Cornrows', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4e70da91-9313-4a77-8295-3d3ee0b45844') },
+    },
+    '8-10': {
+      thinMed: { name: '8-10 Half Cornrows', price: 262, minutes: 210, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-44e4a4b2-f9a8-40cf-bf63-fa12c5ca416e') },
+    },
   },
   singles: {
-    smedium: { name: '6 Half Cornrows > Smedium Singles', price: 300, minutes: 240, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-a657f1a0-ac9f-47f4-8a26-19c08a1522e8') },
-    large: { name: '6 Half Cornrows > Large Singles', price: 337, minutes: 270, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-3ae1d673-3db3-48ad-9ed8-21b8e9c213aa') },
+    smedium: {
+      thinMed: { name: '6 Half Cornrows > Smedium Singles', price: 300, minutes: 240, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-a657f1a0-ac9f-47f4-8a26-19c08a1522e8') },
+    },
+    large: {
+      thinMed: { name: '6 Half Cornrows > Large Singles', price: 337, minutes: 270, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-3ae1d673-3db3-48ad-9ed8-21b8e9c213aa') },
+    },
   },
 };
 
@@ -279,22 +308,23 @@ const silkPress: Partial<Record<Thickness, Bookable>> = {
   thick: { name: 'Silk Press', price: 375, minutes: 300, deposit: 100, bookingUrl: gg('1000f-bcfad8d7-f6a6-43a1-a3c8-062dfc69e5d8') },
 };
 
-/* ── Add-ons (prices from her Dec 22 notes, times from her GlossGenius page) ── */
+/* ── Add-ons (prices from her Dec 22 notes, design times from her GlossGenius page, mask time from her Jan 1 edits) ── */
 
 export const deepConditioning: AddOn & { description: string } = {
   name: 'Deep Conditioning Mask',
   price: 20,
-  minutes: 35,
+  minutes: 15,
   description:
-    'Give your hair an extra boost of moisture with a mask designed to nourish and soften. It includes time under a heated dryer or steamer to help the treatment sink in.',
+    'Give your hair an extra boost of moisture with a mask designed to add moisture and soften. It includes time under a heated dryer or steamer to help the treatment penetrate. Great before braids, especially if you struggle with dryness.',
 };
 
-export const designs: (AddOn & { id: DesignId; image: string })[] = [
-  { id: 'pop-smoke', name: 'Pop Smoke', price: 10, minutes: 15, image: '/gallery/look-33.jpg' },
-  { id: 'zigzag', name: 'Zig Zag', price: 40, minutes: 20, image: '/gallery/look-15.jpg' },
-  { id: 'swirl', name: 'Swirl', price: 15, minutes: 20, image: '/gallery/look-13.jpg' },
-  { id: 'cross-over', name: 'Cross Over', price: 15, minutes: 20, image: '/gallery/look-10.jpg' },
-  { id: 'heart', name: 'Heart', price: 15, minutes: 20, image: '/gallery/look-02.jpg' },
+/** `focus` is where the hair is in the photo, so the tile can zoom in on it. */
+export const designs: (AddOn & { id: DesignId; image: string; focus: string })[] = [
+  { id: 'pop-smoke', name: 'Pop Smoke', price: 10, minutes: 15, image: '/gallery/look-33.jpg', focus: '48% 38%' },
+  { id: 'zigzag', name: 'Zig Zag', price: 40, minutes: 20, image: '/gallery/look-15.jpg', focus: '48% 46%' },
+  { id: 'swirl', name: 'Swirl', price: 15, minutes: 20, image: '/gallery/look-13.jpg', focus: '52% 47%' },
+  { id: 'cross-over', name: 'Cross Over', price: 15, minutes: 20, image: '/gallery/look-10.jpg', focus: '50% 46%' },
+  { id: 'heart', name: 'Heart', price: 15, minutes: 20, image: '/gallery/look-02.jpg', focus: '45% 48%' },
 ];
 
 /* ── Main choices ── */
@@ -302,7 +332,7 @@ export const designs: (AddOn & { id: DesignId; image: string })[] = [
 export const mainPaths: { id: Path; label: string; tagline: string; image: string; imagePosition?: string }[] = [
   { id: 'curls', label: 'Curly Cut & Styling', tagline: 'Curly cuts, wash n gos and curl care', image: '/gallery/look-23.jpg', imagePosition: 'bottom' },
   { id: 'braids', label: 'Braids', tagline: 'Cornrows and Dutch braids, all hair types welcome', image: '/gallery/look-28.jpg' },
-  { id: 'silk', label: 'Silk Press', tagline: 'Sleek, healthy and pressed', image: '/gallery/look-31.jpg' },
+  { id: 'silk', label: 'Silk Press', tagline: 'Sleek & pressed OR beachy curls', image: '/gallery/look-31.jpg' },
 ];
 
 /* ── Resolving answers to a booking ── */
@@ -317,9 +347,16 @@ export interface Resolved {
   arrival?: string;
 }
 
+/** The appointment for these answers, or null if it can't be booked yet. */
 export function resolve(a: Answers): Resolved | null {
+  const found = findService(a);
+  if (!a.mask || !found?.service.withMaskUrl) return found;
+  const { service, addOns } = found;
+  return { ...found, service: { ...service, bookingUrl: service.withMaskUrl }, addOns: [deepConditioning, ...addOns] };
+}
+
+function findService(a: Answers): Resolved | null {
   const addOns: AddOn[] = [];
-  if (a.mask) addOns.push(deepConditioning);
   const design = a.design && a.design !== 'none' ? designs.find((d) => d.id === a.design) : undefined;
   if (design) addOns.push(design);
 
@@ -338,7 +375,7 @@ export function resolve(a: Answers): Resolved | null {
 
   if (a.path === 'braids' && a.braidType === 'dutch' && a.thickness) {
     return {
-      service: dutchBraids,
+      service: forHair(dutchBraids, a.thickness),
       detail: [],
       description: braidTypes[0].description,
       addOns,
@@ -348,10 +385,10 @@ export function resolve(a: Answers): Resolved | null {
 
   if (a.path === 'braids' && a.braidType === 'cornrows' && a.thickness && a.cornrowStyle && a.count) {
     const style = cornrowStyles.find((s) => s.id === a.cornrowStyle)!;
-    const service = cornrowPrices[a.cornrowStyle][a.count];
-    if (!service) return null;
+    const prices = cornrowPrices[a.cornrowStyle][a.count];
+    if (!prices) return null;
     return {
-      service,
+      service: forHair(prices, a.thickness),
       detail: design ? [`${design.name} design`] : [],
       description: style.description,
       addOns,
@@ -392,7 +429,7 @@ export const serviceLinks: Record<string, Answers> = {
   'new-client-curly': { path: 'curls', visit: 'new', curlService: 'new-client' },
   'returning-client-curly': { path: 'curls', visit: 'returning', curlService: 'returning' },
   'wash-n-go': { path: 'curls', curlService: 'wash-n-go' },
-  // Dry Cut is hidden for now, so its old links open the returning client choices.
+  // Dry Cut can't be booked yet, so its old links open the returning client choices.
   'dry-cut': { path: 'curls', visit: 'returning' },
   // Braids
   braids: { path: 'braids' },

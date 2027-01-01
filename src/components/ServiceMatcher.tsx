@@ -2,9 +2,9 @@ import { openBooking } from '../lib/openBooking';
 import { PHONE_DISPLAY, SMS_URL, EMAIL } from '../contact';
 import { useState, useEffect, type ReactNode } from 'react';
 import { motion, AnimatePresence, type PanInfo } from 'motion/react';
-import { ChevronRight, ArrowLeft, ArrowRight, Copy, Check, MapPin, Sparkles, Clock, Scissors } from 'lucide-react';
+import { ChevronRight, ArrowLeft, ArrowRight, Copy, Check, MapPin, Sparkles, Scissors } from 'lucide-react';
 import {
-  ADD_ONS_OPEN,
+  DESIGNS_OPEN,
   type Answers,
   type CurlService,
   type Thickness,
@@ -44,15 +44,15 @@ function stepsFor(a: Answers): StepId[] {
   const steps: StepId[] = ['path'];
   if (a.path === 'curls') {
     steps.push('visit', 'curlService', 'thickness');
-    if (ADD_ONS_OPEN && a.curlService === 'wash-n-go') steps.push('mask');
   } else if (a.path === 'braids') {
     steps.push('braidType', 'thickness');
     if (a.braidType === 'cornrows') steps.push('cornrowStyle', 'count');
-    if (ADD_ONS_OPEN && a.braidType === 'cornrows') steps.push('design');
-    if (ADD_ONS_OPEN) steps.push('mask');
+    if (DESIGNS_OPEN && a.braidType === 'cornrows') steps.push('design');
   } else if (a.path === 'silk') {
     steps.push('thickness', 'beachy');
   }
+  // Only services with their own "plus mask" calendar link ask about it.
+  if (resolve(a)?.service.withMaskUrl) steps.push('mask');
   steps.push('card');
   return steps;
 }
@@ -75,18 +75,12 @@ function isAnswered(step: StepId, a: Answers): boolean {
 
 /** A short, warm reaction to the answer just given. */
 function reactionFor(prev: Answers, next: Answers): string | undefined {
-  if (!prev.path && next.path === 'curls') return 'Curls, love it.';
   if (!prev.path && next.path === 'braids') return 'Braids it is.';
-  if (!prev.path && next.path === 'silk') return 'Silk press, love it.';
-  if (!prev.visit && next.visit === 'new') return "Welcome! I'm so glad you're here.";
+  if (!prev.visit && next.visit === 'new') return 'Welcome!';
   if (!prev.visit && next.visit === 'returning') return 'So good to see you again!';
   if (!prev.braidType && next.braidType === 'dutch') return 'Dutch braids, perfect.';
   if (!prev.braidType && next.braidType === 'cornrows') return "Cornrows, let's do it.";
-  if (!prev.thickness && next.thickness) return 'Got it, thank you!';
-  if (!prev.cornrowStyle && next.cornrowStyle) return 'Love that.';
   if (!prev.count && next.count) return 'Perfect.';
-  if (prev.design === undefined && next.design === 'none') return 'Clean and classic.';
-  if (prev.design === undefined && next.design) return 'Ooh, good pick.';
   if (prev.mask === undefined && next.mask) return 'Your hair is going to thank you.';
   if (prev.curlService === undefined && next.curlService) return 'Good choice.';
   return undefined;
@@ -113,6 +107,7 @@ function Choice({
   image,
   imagePosition,
   icon,
+  comingSoon,
 }: {
   onClick: () => void;
   title: string;
@@ -121,11 +116,19 @@ function Choice({
   image?: string;
   imagePosition?: string;
   icon?: ReactNode;
+  /** Faded, can't be picked, and says "Coming soon" instead of a price. */
+  comingSoon?: boolean;
 }) {
+  const faded = comingSoon ? 'opacity-50' : '';
   return (
     <button
-      onClick={onClick}
-      className="w-full bg-white hover:bg-[#fcfbf9] border border-[#e5dfd6] hover:border-[#8c7768] hover:shadow-[0_4px_20px_rgba(140,119,104,0.12)] text-left p-3 sm:p-4 rounded-2xl flex items-center gap-4 transition-all duration-300 group active:scale-[0.99]"
+      onClick={comingSoon ? undefined : onClick}
+      aria-disabled={comingSoon || undefined}
+      className={`w-full border border-[#e5dfd6] text-left p-3 sm:p-4 rounded-2xl flex items-center gap-4 ${
+        comingSoon
+          ? 'bg-white/40 cursor-default'
+          : 'bg-white hover:bg-[#fcfbf9] hover:border-[#8c7768] hover:shadow-[0_4px_20px_rgba(140,119,104,0.12)] transition-all duration-300 group active:scale-[0.99]'
+      }`}
     >
       {image ? (
         <img
@@ -136,18 +139,23 @@ function Choice({
           style={{ objectPosition: imagePosition ?? 'center' }}
         />
       ) : icon ? (
-        <div className="w-12 h-12 rounded-xl bg-[#f5efe9] flex items-center justify-center shrink-0 text-[#8c7768]">{icon}</div>
+        <div className={`w-12 h-12 rounded-xl bg-[#f5efe9] flex items-center justify-center shrink-0 text-[#8c7768] ${faded}`}>{icon}</div>
       ) : null}
       <div className="flex-1 min-w-0">
-        <span className="font-serif text-lg text-[#332f2c] block group-hover:text-[#8c7768] transition-colors leading-tight">
+        <span className={`font-serif text-lg text-[#332f2c] block group-hover:text-[#8c7768] transition-colors leading-tight ${faded}`}>
           {title}
         </span>
-        {sub && <span className="block text-xs text-[#6d6259] mt-1 leading-snug">{sub}</span>}
-        {meta && (
+        {sub && <span className={`block text-xs text-[#6d6259] mt-1 leading-snug ${faded}`}>{sub}</span>}
+        {comingSoon && (
+          <span className="mt-2 inline-block rounded-full bg-[#e9ddd0] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#5f5046]">
+            Coming soon
+          </span>
+        )}
+        {meta && !comingSoon && (
           <span className="block text-[10px] text-[#a3968e] uppercase tracking-wider font-semibold mt-1.5">{meta}</span>
         )}
       </div>
-      <ChevronRight className="w-5 h-5 text-[#c5bcb1] group-hover:text-[#8c7768] transition-colors shrink-0" />
+      {!comingSoon && <ChevronRight className="w-5 h-5 text-[#c5bcb1] group-hover:text-[#8c7768] transition-colors shrink-0" />}
     </button>
   );
 }
@@ -172,14 +180,14 @@ function Strands({ n }: { n: number }) {
   );
 }
 
-/** "Thin - medium" on a tile, "thin to medium hair" in a sentence. */
+/** "Thin - Medium" on a tile, "thin to medium hair" in a sentence. */
 const hairWords = (label: string) => `${label.replace(' - ', ' to ')} hair`;
 
 const THICKNESS: { id: Thickness; label: string; sub: string; icon: ReactNode }[] = [
   {
     id: 'thinMed',
-    label: 'Thin - medium',
-    sub: 'Your hair has a lighter feel with less overall fullness, or lands in the middle between thin and thick.',
+    label: 'Thin - Medium',
+    sub: 'Your hair has a lighter feel with less overall fullness, or lands in the middle between thin - thick.',
     icon: <Strands n={2} />,
   },
   {
@@ -265,7 +273,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
       case 'path':
         return (
           <>
-            <Question title="Hi, I'm Marissa! What service are you looking to get done?" sub="Let's find the perfect appointment for you." />
+            <Question title="Hi, I'm Marissa! What service are you looking to get done?" />
             <div className="flex flex-col gap-3">
               {mainPaths.map((p) => (
                 <Choice
@@ -289,7 +297,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
               <Choice
                 onClick={() => answer({ visit: 'new' })}
                 title="I'm a new client"
-                sub="First visits start with the New Client Curly Transformation or a Wash n Go."
+                sub="First visits start with the new client curly transformation, or a wash n go."
                 icon={<Sparkles className="w-5 h-5" />}
               />
               <Choice
@@ -303,23 +311,22 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
         );
 
       case 'curlService': {
-        // Only what has its own calendar link, so nobody ends up in the GlossGenius list of services.
+        // What has its own calendar link. The rest says "Coming soon", so nobody ends up in the GlossGenius list of services.
         const bookable = (id: CurlService) =>
           THICKNESS.flatMap((t) => {
             const r = resolve({ path: 'curls', curlService: id, thickness: t.id });
             return r ? [{ label: t.label, price: r.service.price }] : [];
           });
-        const options = curlServices.filter(
-          (s) => (!answers.visit || s.visits.includes(answers.visit)) && bookable(s.id).length > 0,
-        );
+        const options = curlServices.filter((s) => !answers.visit || s.visits.includes(answers.visit));
         const priceLine = (id: CurlService) => {
           const found = bookable(id);
+          if (!found.length) return undefined;
           return found.length === 1 ? `${money(found[0].price)} · ${hairWords(found[0].label)}` : `From ${money(Math.min(...found.map((f) => f.price)))}`;
         };
         return (
           <>
             <Question
-              title={answers.visit === 'new' ? "For your first visit, I'll start you with one of these." : 'What are we doing this time?'}
+              title={answers.visit === 'new' ? "For your first visit, I'll start you with one of these services." : 'What are we doing this time?'}
             />
             <div className="flex flex-col gap-3">
               {options.map((s) => (
@@ -329,6 +336,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
                   title={s.name}
                   sub={s.tagline}
                   meta={`${priceLine(s.id)}${s.id === 'dry-cut' ? ' · Returning clients only' : ''}`}
+                  comingSoon={!priceLine(s.id)}
                 />
               ))}
             </div>
@@ -337,35 +345,29 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
       }
 
       case 'thickness': {
-        // Curls and silk press are priced by thickness, so show the price on each tile. Braids aren't.
-        const byThickness = answers.path !== 'braids';
-        const priced = (t: Thickness) => resolve({ ...answers, thickness: t, beachy: false });
-        const options = THICKNESS.filter((t) => !byThickness || priced(t.id));
+        // Marissa only wants the shaved sides choice on curly services.
+        const options = THICKNESS.filter((t) => t.id !== 'sides' || answers.path === 'curls').map((t) => {
+          const service = resolve({ ...answers, thickness: t.id, beachy: false })?.service;
+          const price = service && [money(service.price, service.pricePlus), formatMinutes(service.minutes)].filter(Boolean).join(' · ');
+          return { ...t, price };
+        });
+        // Braids only show a price here once thick hair has its own. Until then it would be the same on both.
+        const showPrices = answers.path !== 'braids' || options.some((o) => o.price !== options[0].price);
         return (
           <>
-            <Question
-              title="Tell me about your hair"
-              sub={
-                options.length > 1
-                  ? 'Not sure? Pick your best guess.'
-                  : `Online booking for this one is open for ${hairWords(options[0]?.label ?? '').toLowerCase()} right now.`
-              }
-            />
+            <Question title="Tell me about your hair?" />
             <div className="flex flex-col gap-3">
-              {options.map((t) => {
-                const r = byThickness ? priced(t.id) : null;
-                const time = formatMinutes(r?.service.minutes);
-                return (
-                  <Choice
-                    key={t.id}
-                    onClick={() => answer({ thickness: t.id })}
-                    title={t.label}
-                    sub={t.sub}
-                    meta={r ? [money(r.service.price, r.service.pricePlus), time].filter(Boolean).join(' · ') : undefined}
-                    icon={t.icon}
-                  />
-                );
-              })}
+              {options.map((o) => (
+                <Choice
+                  key={o.id}
+                  onClick={() => answer({ thickness: o.id })}
+                  title={o.label}
+                  sub={o.sub}
+                  meta={showPrices ? o.price : undefined}
+                  icon={o.icon}
+                  comingSoon={answers.path !== 'braids' && !o.price}
+                />
+              ))}
             </div>
           </>
         );
@@ -428,15 +430,23 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
       case 'design':
         return (
           <>
-            <Question title="Want to add a design?" sub="Totally optional. Tap one to add it, or keep it clean." />
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <Question title="Want to add a design?" sub="Tap one to add, or keep it straight parting." />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {designs.map((d) => (
                 <button
                   key={d.id}
                   onClick={() => answer({ design: d.id })}
                   className="bg-white border border-[#e5dfd6] hover:border-[#8c7768] rounded-2xl overflow-hidden text-left transition-all active:scale-[0.98] group"
                 >
-                  <img src={d.image} alt={`${d.name} design`} loading="lazy" className="w-full aspect-[4/5] object-cover bg-[#f5efe9]" />
+                  <span className="block aspect-[4/3] overflow-hidden bg-[#f5efe9]">
+                    <img
+                      src={d.image}
+                      alt={`${d.name} design`}
+                      loading="lazy"
+                      className="w-full h-full object-cover scale-130"
+                      style={{ objectPosition: d.focus, transformOrigin: d.focus }}
+                    />
+                  </span>
                   <span className="block px-3 pt-2 font-serif text-base text-[#332f2c] group-hover:text-[#8c7768]">{d.name}</span>
                   <span className="block px-3 pb-3 text-[10px] uppercase tracking-wider font-semibold text-[#a3968e]">
                     +{money(d.price, d.pricePlus)}
@@ -448,7 +458,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
               onClick={() => answer({ design: 'none' })}
               className="mt-4 w-full border border-[#e5dfd6] hover:border-[#8c7768] bg-white rounded-full py-3.5 text-xs uppercase tracking-[0.18em] font-semibold text-[#8c7768] transition-all"
             >
-              No design, keep it clean
+              No design, keep the parting straight
             </button>
           </>
         );
@@ -459,7 +469,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
             <Question title="Want to treat your hair a little extra?" sub={deepConditioning.description} />
             <div className="bg-white border border-[#e5dfd6] rounded-2xl p-4 mb-4 flex items-center justify-between">
               <span className="font-serif text-lg text-[#332f2c]">{deepConditioning.name}</span>
-              <span className="text-xs font-semibold text-[#8c7768]">
+              <span className="shrink-0 pl-3 text-xs font-semibold text-[#8c7768]">
                 +{money(deepConditioning.price)} · {formatMinutes(deepConditioning.minutes)}
               </span>
             </div>
@@ -584,16 +594,6 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
               <span>{arrival}</span>
             </p>
           )}
-          {addOns.length > 0 && (
-            <p className="flex gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#8c7768] mt-1.5 shrink-0" />
-              <span>
-                To add the{' '}
-                <strong className="text-[#332f2c]">{addOns.map((a) => a.name + (a.name === deepConditioning.name ? '' : ' design')).join(' and ')}</strong>, tap the{' '}
-                <strong className="text-[#332f2c]">first circle</strong> above the calendar. Your appointment stays saved.
-              </span>
-            </p>
-          )}
           <p className="flex gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#8c7768] mt-1.5 shrink-0" />
             <span>
@@ -650,11 +650,6 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
 
   return (
     <div className="w-full max-w-xl mx-auto bg-white/70 backdrop-blur-md rounded-3xl border border-[#e5dfd6] shadow-[0_8px_60px_rgba(140,119,104,0.1)] overflow-hidden">
-      <div className="bg-[#d2c7ba] text-[#332f2c] py-3 px-6 text-center flex items-center justify-center gap-2 border-b border-[#c4b6a6]">
-        <Clock className="w-3.5 h-3.5 shrink-0 text-[#8c7768]" />
-        <span className="uppercase tracking-[0.12em] font-semibold text-[10px]">A few quick questions, then pick your date</span>
-      </div>
-
       <div className="px-5 sm:px-8 py-7">
         {/* Progress */}
         <div className="flex items-center justify-center gap-1.5 mb-5" aria-hidden="true">

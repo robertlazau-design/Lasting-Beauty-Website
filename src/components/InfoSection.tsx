@@ -150,37 +150,41 @@ const businessHours = [
   { day: 'Saturday', hours: '9 AM – 3 PM' },
 ];
 
-/** A stylist or salon Marissa recommends, linked to their Instagram. */
-function Recommended({ handle }: { handle: string }) {
+/** A stylist or salon Marissa recommends, linked to their Instagram, or to their own booking page. */
+function Recommended({ handle, bookingUrl }: { handle: string; bookingUrl?: string }) {
   return (
     <a
-      href={`https://www.instagram.com/${handle}/`}
+      href={bookingUrl ?? `https://www.instagram.com/${handle}/`}
       target="_blank"
       rel="noopener noreferrer"
       className="font-medium text-[#8c7768] underline hover:text-[#332f2c] transition-colors"
     >
-      @{handle}
+      {bookingUrl ? handle : `@${handle}`}
     </a>
   );
 }
+
+/** Who Marissa sends box braid, knotless and twist clients to. */
+const braiderAnswer = (
+  <>
+    No, I recommend{' '}
+    <Recommended
+      handle="aplusbraiding"
+      bookingUrl="https://booksy.com/en-us/548659_a-braiding_hair-salon_32967_north-plains"
+    />
+    . You can find her on Instagram or TikTok.
+  </>
+);
 
 /* ── FAQ Data ── */
 const faqItems = [
   {
     question: 'Do you offer box braids / knotless?',
-    // ASK MARISSA: @braidsbyberry isn't an Instagram account. Link it once she sends the right one.
-    answer: (
-      <>
-        No, I recommend my knotless braider{' '}
-        <span className="font-medium text-[#8c7768]">@braidsbyberry</span>. You
-        can find her on Instagram or TikTok.
-      </>
-    ),
+    answer: braiderAnswer,
   },
   {
-    // ASK MARISSA: she's sending someone to recommend. Add them with <Recommended handle="..." /> like the answers below.
     question: 'Do you offer any twisting styles?',
-    answer: 'No.',
+    answer: braiderAnswer,
   },
   {
     question: 'Do you service kids ages 5+?',
@@ -212,8 +216,10 @@ const faqItems = [
     answer: (
       <>
         No, I recommend checking out{' '}
-        <Recommended handle="thehaircollectivehv" /> on Instagram. There are many
-        stylists there that do.
+        <Recommended handle="thehaircollectivehv" />,{' '}
+        <Recommended handle="miss_aniij" />, or{' '}
+        <Recommended handle="uncagedbeautyx" />. You can find these stylists
+        through Instagram.
       </>
     ),
   },

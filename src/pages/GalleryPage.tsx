@@ -19,6 +19,10 @@ export interface GalleryItem {
   aspect: 'portrait' | 'landscape' | 'square';
   /** Deep link into the booking flow (a key of serviceLinks in data.ts) */
   serviceId?: string;
+  /** Enlarges the photo in its tile, for shots with a lot of empty background. Opening it shows the whole photo. */
+  zoom?: number;
+  /** Where the hair is in the photo, e.g. "45% 46%" */
+  focus?: string;
 }
 
 /* ── Gallery items (photos from the shared Drive folder) ── */
@@ -30,13 +34,15 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Heart Design",
     styleTag: 'Designs',
     aspect: 'portrait',
+    zoom: 1.35,
+    focus: '45% 46%',
     serviceId: 'straight-back',
   },
   {
     id: 'g3',
     type: 'photo',
     src: '/gallery/look-03.jpg',
-    caption: "Short Curls with Blonde Highlights",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -45,7 +51,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g4',
     type: 'photo',
     src: '/gallery/look-04.jpg',
-    caption: "Kids' Curl Transformation — Before & After",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -54,7 +60,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g5',
     type: 'photo',
     src: '/gallery/look-05.jpg',
-    caption: "Kids' Half Cornrows with Natural Curls",
+    caption: "Half Cornrows heart/swirl",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
     serviceId: 'half-4-6',
@@ -66,6 +72,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4 Straight Back Cornrows",
     styleTag: 'Straight Back',
     aspect: 'portrait',
+    zoom: 1.15,
+    focus: '50% 50%',
     serviceId: 'sb-4',
   },
   {
@@ -75,6 +83,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Dutch Braids",
     styleTag: 'Dutch Braids',
     aspect: 'portrait',
+    zoom: 1.6,
+    focus: '42% 44%',
     serviceId: 'wash-dutch',
   },
   {
@@ -84,22 +94,15 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Cross Over Design",
     styleTag: 'Designs',
     aspect: 'portrait',
+    zoom: 1.4,
+    focus: '50% 46%',
     serviceId: 'straight-back',
-  },
-  {
-    id: 'g11',
-    type: 'photo',
-    src: '/gallery/look-11.jpg',
-    caption: "Kids' Half Cornrows — Curly Ponytail Styles",
-    styleTag: 'Half Cornrows',
-    aspect: 'portrait',
-    serviceId: 'half-8-10',
   },
   {
     id: 'g12',
     type: 'photo',
     src: '/gallery/look-12.jpg',
-    caption: "Soft Wavy Curls — Before & After",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -111,13 +114,15 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Swirl Design",
     styleTag: 'Designs',
     aspect: 'portrait',
+    zoom: 1.45,
+    focus: '49% 46%',
     serviceId: 'straight-back',
   },
   {
     id: 'g14',
     type: 'photo',
     src: '/gallery/look-14.jpg',
-    caption: "Highlighted Curl Transformation",
+    caption: "Curl Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -129,13 +134,15 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Zig Zag Design",
     styleTag: 'Designs',
     aspect: 'portrait',
+    zoom: 1.6,
+    focus: '46% 46%',
     serviceId: 'straight-back',
   },
   {
     id: 'g16',
     type: 'photo',
     src: '/gallery/look-16.jpg',
-    caption: "Deep Curl Definition — Long Black Curls",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -144,7 +151,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g18',
     type: 'photo',
     src: '/gallery/look-18.jpg',
-    caption: "Frizz to Defined Curls — Before & After",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -156,31 +163,37 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "6 Straight Back Cornrows",
     styleTag: 'Straight Back',
     aspect: 'portrait',
+    zoom: 1.5,
+    focus: '49% 54%',
     serviceId: 'sb-6',
   },
   {
     id: 'g21',
     type: 'photo',
     src: '/gallery/look-21.jpg',
-    caption: "Men's Straight Back Cornrows",
+    caption: "4 straight back cornrows",
     styleTag: 'Straight Back',
     aspect: 'portrait',
+    zoom: 1.6,
+    focus: '52% 52%',
     serviceId: 'straight-back',
   },
   {
     id: 'g22',
     type: 'photo',
     src: '/gallery/look-22.jpg',
-    caption: "Kids' Braided Pigtails",
+    caption: "Dutch braids",
     styleTag: 'Dutch Braids',
     aspect: 'square',
+    zoom: 1.25,
+    focus: '49% 42%',
     serviceId: 'wash-dutch',
   },
   {
     id: 'g23',
     type: 'photo',
     src: '/gallery/look-23.jpg',
-    caption: "Natural Curl Transformation — Before & After",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -189,7 +202,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g25',
     type: 'photo',
     src: '/gallery/look-25.jpg',
-    caption: "Long Curl Transformation — Before & After",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -201,6 +214,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4–6 Half Cornrows",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
+    zoom: 1.55,
+    focus: '51% 47%',
     serviceId: 'half-4-6',
   },
   {
@@ -210,6 +225,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "8–10 Half Cornrows",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
+    zoom: 1.15,
+    focus: '52% 45%',
     serviceId: 'half-8-10',
   },
   {
@@ -219,13 +236,15 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "8 Straight Back Cornrows",
     styleTag: 'Straight Back',
     aspect: 'portrait',
+    zoom: 1.45,
+    focus: '40% 46%',
     serviceId: 'sb-8',
   },
   {
     id: 'g29',
     type: 'photo',
     src: '/gallery/look-29.jpg',
-    caption: "Natural Coil Definition — Before & After",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'wash-n-go',
@@ -237,6 +256,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Swirl Design",
     styleTag: 'Designs',
     aspect: 'portrait',
+    zoom: 1.25,
+    focus: '52% 52%',
     serviceId: 'straight-back',
   },
   {
@@ -252,7 +273,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g32',
     type: 'photo',
     src: '/gallery/look-32.jpg',
-    caption: "Defined Curls on Short Hair — Before & After",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -261,16 +282,18 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 'g33',
     type: 'photo',
     src: '/gallery/look-33.jpg',
-    caption: "Pop Smoke Braids",
+    caption: "Pop Smoke design",
     styleTag: 'Designs',
     aspect: 'portrait',
+    zoom: 1.6,
+    focus: '48% 42%',
     serviceId: 'straight-back',
   },
   {
     id: 'g34',
     type: 'photo',
     src: '/gallery/look-34.jpg',
-    caption: "Natural Curl Definition — Before & After",
+    caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
     serviceId: 'curls',
@@ -291,6 +314,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4–6 Half Cornrows",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
+    zoom: 1.55,
+    focus: '42% 47%',
     serviceId: 'half-4-6',
   },
   {
@@ -300,6 +325,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Swirl Design",
     styleTag: 'Designs',
     aspect: 'square',
+    zoom: 1.35,
+    focus: '47% 50%',
     serviceId: 'straight-back',
   },
 ];
@@ -394,6 +421,36 @@ function Lightbox({
   );
 }
 
+/* ── Columns with no gaps ── */
+
+/** Tile height for a width of 1 */
+const TILE_HEIGHT = { portrait: 4 / 3, landscape: 3 / 4, square: 1 };
+
+/** Puts each photo in the shortest column. Each column's photos then grow to end at the same line. */
+function toColumns(items: GalleryItem[], count: number): GalleryItem[][] {
+  const columns = Array.from({ length: count }, () => ({ height: 0, items: [] as GalleryItem[] }));
+  for (const item of items) {
+    const shortest = columns.reduce((a, b) => (b.height < a.height - 0.01 ? b : a));
+    shortest.items.push(item);
+    shortest.height += TILE_HEIGHT[item.aspect];
+  }
+  const heights = columns.map((c) => c.height);
+  // Use fewer columns when one would have to stretch its photos too far (4 photos look better as 2 and 2).
+  return count > 1 && Math.max(...heights) > Math.min(...heights) * 1.51 ? toColumns(items, count - 1) : columns.map((c) => c.items);
+}
+
+/** 3 columns from the md breakpoint up, 2 on phones */
+function useMaxColumns(): number {
+  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 768px)').matches);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 768px)');
+    const update = () => setWide(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return wide ? 3 : 2;
+}
+
 /* ── Gallery Card ── */
 function GalleryCard({
   item,
@@ -417,13 +474,11 @@ function GalleryCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 20, transition: { duration: 0.2 } }}
       transition={{ duration: 0.5, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      layout
-      className="group relative cursor-pointer break-inside-avoid mb-4 sm:mb-5"
+      className={`group relative cursor-pointer ${aspectClass}`}
+      style={{ flexGrow: TILE_HEIGHT[item.aspect] }}
       onClick={() => onOpen(item)}
     >
-      <div
-        className={`relative ${aspectClass} rounded-xl sm:rounded-2xl overflow-hidden bg-[#e5dfd6] border border-[#e5dfd6]/60 shadow-sm hover:shadow-xl transition-all duration-500`}
-      >
+      <div className="absolute inset-0 rounded-xl sm:rounded-2xl overflow-hidden bg-[#e5dfd6] border border-[#e5dfd6]/60 shadow-sm hover:shadow-xl transition-all duration-500">
         {/* Image / Video Thumbnail */}
         {item.type === 'video' ? (
           <>
@@ -451,12 +506,15 @@ function GalleryCard({
             </div>
           </>
         ) : (
-          <img
-            src={item.src}
-            alt={item.caption}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            loading="lazy"
-          />
+          <div className="w-full h-full" style={{ transform: item.zoom && `scale(${item.zoom})`, transformOrigin: item.focus }}>
+            <img
+              src={item.src}
+              alt={item.caption}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              style={{ objectPosition: item.focus }}
+              loading="lazy"
+            />
+          </div>
         )}
 
         {/* Hover Overlay */}
@@ -496,6 +554,9 @@ export function GalleryPage() {
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.styleTag === activeFilter);
 
+  const maxColumns = useMaxColumns();
+  const columns = toColumns(filtered, Math.min(maxColumns, filtered.length || 1));
+
   /* Scroll to top on mount, and set the tab title (gallery.html sets it on a fresh load) */
   useEffect(() => {
     document.title = 'Gallery: Braids, Curls & Silk Press | Lasting Beauty';
@@ -519,33 +580,9 @@ export function GalleryPage() {
             transition={{ duration: 0.6 }}
           >
             <div className="w-16 h-[1px] bg-[#8c7768] mx-auto mb-6" />
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#332f2c] tracking-[0.06em] mb-4">
-              OUR <span className="font-script text-5xl sm:text-6xl lg:text-7xl tracking-normal">Portfolio</span>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#332f2c] tracking-[0.06em]">
+              MY <span className="font-script text-5xl sm:text-6xl lg:text-7xl tracking-normal">Portfolio</span>
             </h1>
-            <p className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#8c7768] font-medium max-w-lg mx-auto leading-relaxed">
-              Real clients · Real results · Every style crafted with precision & care
-            </p>
-          </motion.div>
-
-          {/* ── Stat counters ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center justify-center gap-6 sm:gap-10 mt-8"
-          >
-            {[
-              { value: '500+', label: 'Clients Served' },
-              { value: '4.9★', label: 'Average Rating' },
-              { value: '5+', label: 'Years Experience' },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <p className="font-serif text-2xl sm:text-3xl text-[#332f2c] tracking-wide">{stat.value}</p>
-                <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#8c7768] font-medium mt-1">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
           </motion.div>
         </div>
       </section>
@@ -579,15 +616,14 @@ export function GalleryPage() {
           {filtered.length > 0 ? (
             <motion.div
               key={activeFilter}
-              className="columns-2 md:columns-3 gap-4 sm:gap-5"
+              className="flex justify-center gap-4 sm:gap-5"
             >
-              {filtered.map((item, i) => (
-                <GalleryCard
-                  key={item.id}
-                  item={item}
-                  index={i}
-                  onOpen={setLightboxItem}
-                />
+              {columns.map((items, column) => (
+                <div key={column} className="flex min-w-0 max-w-md flex-1 flex-col gap-4 sm:gap-5">
+                  {items.map((item, row) => (
+                    <GalleryCard key={item.id} item={item} index={row * columns.length + column} onOpen={setLightboxItem} />
+                  ))}
+                </div>
               ))}
             </motion.div>
           ) : (
