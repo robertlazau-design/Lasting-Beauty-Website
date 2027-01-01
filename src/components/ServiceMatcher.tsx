@@ -199,7 +199,6 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
   const [history, setHistory] = useState<Answers[]>([{}]);
   const [reaction, setReaction] = useState<string | undefined>();
   const [copied, setCopied] = useState(false);
-  const [opened, setOpened] = useState(false);
   const [showIncluded, setShowIncluded] = useState(false);
 
   const answers = history[history.length - 1];
@@ -213,14 +212,12 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
     if (!targetSelection) return;
     setHistory(Object.keys(targetSelection).length ? [{}, targetSelection] : [{}]);
     setReaction(undefined);
-    setOpened(false);
   }, [targetSelection]);
 
   const answer = (patch: Answers) => {
     const next = { ...answers, ...patch };
     setReaction(reactionFor(answers, next));
     setHistory((h) => [...h, next]);
-    setOpened(false);
     setShowIncluded(false);
   };
 
@@ -228,14 +225,12 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
     if (history.length <= 1) return;
     setHistory((h) => h.slice(0, -1));
     setReaction(undefined);
-    setOpened(false);
     onClearTargetSelection?.();
   };
 
   const restart = () => {
     setHistory([{}]);
     setReaction(undefined);
-    setOpened(false);
     onClearTargetSelection?.();
   };
 
@@ -290,7 +285,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
               <Choice
                 onClick={() => answer({ visit: 'new' })}
                 title="I'm a new client"
-                sub="First visits start with the New Client Curly Experience or a Wash n Go."
+                sub="First visits start with the New Client Curly Transformation or a Wash n Go."
                 icon={<Sparkles className="w-5 h-5" />}
               />
               <Choice
@@ -574,9 +569,9 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
             <p className="flex gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#8c7768] mt-1.5 shrink-0" />
               <span>
-                When you pick your time, add the{' '}
-                <strong className="text-[#332f2c]">{addOns.map((a) => a.name + (a.name === deepConditioning.name ? '' : ' design')).join(' and ')}</strong>{' '}
-                to your appointment.
+                To add the{' '}
+                <strong className="text-[#332f2c]">{addOns.map((a) => a.name + (a.name === deepConditioning.name ? '' : ' design')).join(' and ')}</strong>, tap the{' '}
+                <strong className="text-[#332f2c]">first circle</strong> above the calendar. Your appointment stays saved.
               </span>
             </p>
           )}
@@ -603,19 +598,12 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
         <button
           onClick={() => {
             if (bookingUrl) openBooking(bookingUrl);
-            setOpened(true);
           }}
           className="w-full bg-[#8c7768] text-white font-medium tracking-[0.2em] text-xs py-4 sm:py-5 rounded-full hover:bg-[#726155] transition-all shadow-md active:scale-95 uppercase flex items-center justify-center gap-2 group"
         >
-          <span>{opened ? 'Open booking again' : 'Pick your date'}</span>
+          <span>Pick your date</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </button>
-
-        {opened && (
-          <p className="mt-3 text-center text-[11px] text-emerald-700 font-medium">
-            ✓ Booking is open. Pick your date and time to reserve your spot.
-          </p>
-        )}
 
         <div className="mt-4 flex justify-center text-[10px] text-[#8c7768] uppercase tracking-[0.15em] font-semibold">
           <button onClick={handleCopy} className="inline-flex items-center gap-1.5 hover:text-[#332f2c] transition-colors">
