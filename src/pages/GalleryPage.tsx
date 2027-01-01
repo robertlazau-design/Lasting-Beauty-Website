@@ -26,7 +26,7 @@ export interface GalleryItem {
 }
 
 /* ── Gallery items (photos from the shared Drive folder) ──
-   Most files are only 360 pixels wide, so don't zoom in on them here: it makes them blurry. */
+   Many files are only 360 pixels wide, so don't zoom in on them here: it makes them blurry. */
 const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'g2',
@@ -85,7 +85,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Dutch Braids",
     styleTag: 'Dutch Braids',
     aspect: 'portrait',
-    focus: '33% 57%',
+    focus: '50% 44%',
     serviceId: 'wash-dutch',
   },
   {
@@ -95,7 +95,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Cross Over Design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    focus: '50% 53%',
+    focus: '50% 50%',
     serviceId: 'straight-back',
   },
   {
@@ -115,7 +115,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Swirl Design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    focus: '56% 62%',
+    focus: '50% 42%',
     serviceId: 'straight-back',
   },
   {
@@ -135,7 +135,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Zig Zag Design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    focus: '46% 54%',
+    focus: '50% 45%',
     serviceId: 'straight-back',
   },
   {
@@ -175,7 +175,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4 straight back cornrows",
     styleTag: 'Straight Back',
     aspect: 'portrait',
-    focus: '50% 60%',
+    focus: '50% 56%',
     serviceId: 'straight-back',
   },
   {
@@ -215,7 +215,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4–6 Half Cornrows",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
-    focus: '39% 55%',
+    focus: '50% 34%',
     serviceId: 'half-4-6',
   },
   {
@@ -255,7 +255,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Swirl Design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    focus: '55% 75%',
+    focus: '50% 66%',
     serviceId: 'straight-back',
   },
   {
@@ -265,7 +265,17 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Silk Press",
     styleTag: 'Silk Press',
     aspect: 'portrait',
-    focus: '100% 95%',
+    focus: '50% 34%',
+    serviceId: 'silk-press',
+  },
+  {
+    id: 'g38',
+    type: 'photo',
+    src: '/gallery/look-38.jpg',
+    caption: "Silk Press, Beachy Curls",
+    styleTag: 'Silk Press',
+    aspect: 'portrait',
+    focus: '50% 41%',
     serviceId: 'silk-press',
   },
   {
@@ -285,7 +295,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Pop Smoke design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    focus: '48% 46%',
+    focus: '50% 55%',
     serviceId: 'straight-back',
   },
   {
@@ -315,7 +325,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4–6 Half Cornrows",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
-    focus: '26% 60%',
+    focus: '50% 39%',
     serviceId: 'half-4-6',
   },
   {
