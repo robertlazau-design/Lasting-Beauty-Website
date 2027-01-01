@@ -574,9 +574,8 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
             <p className="flex gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#8c7768] mt-1.5 shrink-0" />
               <span>
-                When you pick your time, add the{' '}
-                <strong className="text-[#332f2c]">{addOns.map((a) => a.name + (a.name === deepConditioning.name ? '' : ' design')).join(' and ')}</strong>{' '}
-                to your appointment.
+                Before you pick a day, tap <strong className="text-[#332f2c] font-semibold">Select Service</strong> at the top of the booking page and add the{' '}
+                <strong className="text-[#332f2c]">{addOns.map((a) => a.name + (a.name === deepConditioning.name ? '' : ' design')).join(' and ')}</strong>.
               </span>
             </p>
           )}

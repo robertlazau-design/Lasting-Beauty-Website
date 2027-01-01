@@ -114,22 +114,21 @@ export const curlServices: CurlServiceInfo[] = [
 const NEW_CURLY = 'New Client Curly Experience';
 const RETURNING_CURLY = 'Returning Client Curly Experience';
 
-// ASK MARISSA: every GG_BOOK below needs its own booking link once the service is set up in GlossGenius.
+// Each service links to its own GlossGenius listing (new listings, Dec 31 2026). Any GG_BOOK left below has no listing yet.
 const curlPrices: Record<CurlService, Record<Thickness, Bookable>> = {
   'new-client': {
-    thinMed: { name: NEW_CURLY, price: 290, minutes: 210, deposit: 100, bookingUrl: GG_BOOK },
-    // ASK MARISSA: sheet says "4.2hr"; shown as 4h 12m. Did she mean 4h 20m?
-    thick: { name: NEW_CURLY, price: 350, minutes: 252, deposit: 100, bookingUrl: GG_BOOK },
-    sides: { name: NEW_CURLY, price: 200, minutes: 150, deposit: 100, bookingUrl: GG_BOOK },
+    thinMed: { name: NEW_CURLY, price: 290, minutes: 210, deposit: 100, bookingUrl: gg('1000f-1de91401-5ced-428f-a399-4ea95a5df8db') },
+    // Her sheet says "4.2hr"; the GlossGenius listing is 4h 15m.
+    thick: { name: NEW_CURLY, price: 350, minutes: 255, deposit: 100, bookingUrl: gg('1000f-be0dc0db-b981-42eb-afa1-c68e2556bbdb') },
+    sides: { name: NEW_CURLY, price: 200, minutes: 150, deposit: 100, bookingUrl: gg('1000f-a73a504d-3645-4b86-8d90-249a7aa53d2a') },
   },
   returning: {
-    thinMed: { name: RETURNING_CURLY, price: 225, minutes: 180, deposit: 100, bookingUrl: GG_BOOK },
-    thick: { name: RETURNING_CURLY, price: 315, minutes: 230, deposit: 100, bookingUrl: GG_BOOK },
-    sides: { name: RETURNING_CURLY, price: 150, minutes: 120, deposit: 100, bookingUrl: GG_BOOK },
+    thinMed: { name: RETURNING_CURLY, price: 225, minutes: 180, deposit: 100, bookingUrl: gg('1000f-75411631-957c-4e8d-b014-8f64ac65e54a') },
+    thick: { name: RETURNING_CURLY, price: 315, minutes: 230, deposit: 100, bookingUrl: gg('1000f-2afefd28-d2e0-4738-ab2a-9ff356dd2740') },
+    sides: { name: RETURNING_CURLY, price: 150, minutes: 120, deposit: 100, bookingUrl: gg('1000f-66f9cf65-c76f-40e1-a1cd-048690d309f6') },
   },
   'wash-n-go': {
-    // Time is from today's "Wash n Go!" listing on GlossGenius ($150, 105 min).
-    thinMed: { name: 'Wash n Go', price: 150, minutes: 105, deposit: 50, bookingUrl: gg('1000f-821ef605-c047-411b-a346-2f60ece61ca0') },
+    thinMed: { name: 'Wash n Go', price: 150, minutes: 105, deposit: 50, bookingUrl: gg('1000f-f57055a4-1a57-4a26-8935-bf6ec74ee60e') },
     // ASK MARISSA: times for thick and sides shaved.
     thick: { name: 'Wash n Go', price: 175, deposit: 50, bookingUrl: GG_BOOK },
     sides: { name: 'Wash n Go', price: 100, deposit: 50, bookingUrl: GG_BOOK },
@@ -224,8 +223,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
   },
 ];
 
-// ASK MARISSA: braid prices and times aren't in her Dec 22 notes. These are the site's current
-// numbers. Half cornrows and large singles don't match GlossGenius.
+// Braid prices confirmed by Robert, Dec 31 2026. They match the GlossGenius listings.
 const BRAID_DEPOSIT = 75;
 const DUTCH_DEPOSIT = 30;
 
@@ -234,23 +232,22 @@ const dutchBraids: Bookable = {
   price: 55,
   minutes: 45,
   deposit: DUTCH_DEPOSIT,
-  bookingUrl: gg('1000f-5c4441e5-0065-4450-bd76-aa48dbfad421'),
+  bookingUrl: gg('1000f-6b9ffbe8-58eb-420e-ad8d-65f37b0087b3'),
 };
 
 const cornrowPrices: Record<CornrowStyle, Record<string, Bookable>> = {
   full: {
-    '4': { name: '4 Straight Back', price: 150, minutes: 135, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-9582cfd7-2b91-4fd5-9595-66fc3edbf59f') },
-    '6': { name: '6 Straight Back', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-626f9ab8-62b6-4ad3-aa77-3d9b0bd0f3af') },
-    '8': { name: '8 Straight Back', price: 225, minutes: 180, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-3e629606-5474-44e3-9cee-ecb62fd0b8df') },
+    '4': { name: '4 Straight Back', price: 150, minutes: 135, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-bbb08f4e-6cdb-4c8e-bc93-12139dfbfb3b') },
+    '6': { name: '6 Straight Back', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-de17df46-bf67-4900-8b29-f20d696978a8') },
+    '8': { name: '8 Straight Back', price: 225, minutes: 180, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4b449ca2-6ab7-4442-a30e-7e332d42ef44') },
   },
   half: {
-    '4-6': { name: '4-6 Half Cornrows', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-9efdee2f-5f5d-4470-90f4-e13b76955558') },
-    '8-10': { name: '8-10 Half Cornrows', price: 262, minutes: 210, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-48b85b13-8685-4472-be45-09a7bb1688ca') },
+    '4-6': { name: '4-6 Half Cornrows', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4e70da91-9313-4a77-8295-3d3ee0b45844') },
+    '8-10': { name: '8-10 Half Cornrows', price: 262, minutes: 210, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-44e4a4b2-f9a8-40cf-bf63-fa12c5ca416e') },
   },
   singles: {
-    smedium: { name: '6 Half Cornrows > Smedium Singles', price: 300, minutes: 240, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-029aec38-c215-4eb8-bc71-92c64fb5682c') },
-    // ASK MARISSA: the site had $337; GlossGenius has $262+.
-    large: { name: '6 Half Cornrows > Large Singles', price: 337, minutes: 270, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-80f00b2b-41b4-4658-8bfc-b52dbac340d7') },
+    smedium: { name: '6 Half Cornrows > Smedium Singles', price: 300, minutes: 240, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-a657f1a0-ac9f-47f4-8a26-19c08a1522e8') },
+    large: { name: '6 Half Cornrows > Large Singles', price: 337, minutes: 270, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-3ae1d673-3db3-48ad-9ed8-21b8e9c213aa') },
   },
 };
 
@@ -263,11 +260,10 @@ export const silkPressInfo = {
   image: '/gallery/look-31.jpg',
 };
 
-// ASK MARISSA: GlossGenius still lists one Silk Press at $187. It needs the new price, plus a second listing for thick hair.
 // Sides shaved isn't offered here because her sheet has no silk press price for it.
 const silkPress: Partial<Record<Thickness, Bookable>> = {
-  thinMed: { name: 'Silk Press', price: 300, minutes: 240, deposit: 100, bookingUrl: gg('1000f-79329c7f-ea69-422e-a773-76c92b4fa4fc') },
-  thick: { name: 'Silk Press', price: 375, minutes: 300, deposit: 100, bookingUrl: GG_BOOK },
+  thinMed: { name: 'Silk Press', price: 300, minutes: 240, deposit: 100, bookingUrl: gg('1000f-1d07be6f-8d46-44df-aeca-fcde6ad91f7a') },
+  thick: { name: 'Silk Press', price: 375, minutes: 300, deposit: 100, bookingUrl: gg('1000f-bcfad8d7-f6a6-43a1-a3c8-062dfc69e5d8') },
 };
 
 /* ── Add-ons (prices from her Dec 22 notes, times from her GlossGenius page) ── */
