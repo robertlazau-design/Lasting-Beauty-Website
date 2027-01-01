@@ -105,7 +105,6 @@ function Choice({
   sub,
   meta,
   image,
-  imagePosition,
   icon,
   comingSoon,
 }: {
@@ -114,7 +113,6 @@ function Choice({
   sub?: string;
   meta?: string;
   image?: string;
-  imagePosition?: string;
   icon?: ReactNode;
   /** Faded, can't be picked, and says "Coming soon" instead of a price. */
   comingSoon?: boolean;
@@ -136,7 +134,6 @@ function Choice({
           alt=""
           loading="lazy"
           className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 bg-[#f5efe9]"
-          style={{ objectPosition: imagePosition ?? 'center' }}
         />
       ) : icon ? (
         <div className={`w-12 h-12 rounded-xl bg-[#f5efe9] flex items-center justify-center shrink-0 text-[#8c7768] ${faded}`}>{icon}</div>
@@ -282,7 +279,6 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
                   title={p.label}
                   sub={p.tagline}
                   image={p.image}
-                  imagePosition={p.imagePosition}
                 />
               ))}
             </div>

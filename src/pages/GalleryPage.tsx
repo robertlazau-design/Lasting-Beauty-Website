@@ -19,10 +19,12 @@ export interface GalleryItem {
   aspect: 'portrait' | 'landscape' | 'square';
   /** Deep link into the booking flow (a key of serviceLinks in data.ts) */
   serviceId?: string;
-  /** Enlarges the photo in its tile, for shots with a lot of empty background. Opening it shows the whole photo. */
+  /** Enlarges the photo in its tile so the hair and head fill it. Opening it shows the whole photo. */
   zoom?: number;
-  /** Where the hair is in the photo, e.g. "45% 46%" */
+  /** Which part of the photo the tile keeps, e.g. "45% 46%" (0% is the left or top edge, 100% the right or bottom) */
   focus?: string;
+  /** For a before photo stacked on an after photo: which part of each to keep, top to bottom */
+  halves?: [before: string, after: string];
 }
 
 /* ── Gallery items (photos from the shared Drive folder) ── */
@@ -34,8 +36,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Heart Design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    zoom: 1.35,
-    focus: '45% 46%',
+    zoom: 1.65,
+    focus: '35% 60%',
     serviceId: 'straight-back',
   },
   {
@@ -45,6 +47,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['48%', '45%'],
     serviceId: 'curls',
   },
   {
@@ -54,6 +57,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['25%', '20%'],
     serviceId: 'curls',
   },
   {
@@ -63,6 +67,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Half Cornrows heart/swirl",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
+    zoom: 1.05,
+    focus: '47% 93%',
     serviceId: 'half-4-6',
   },
   {
@@ -72,8 +78,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4 Straight Back Cornrows",
     styleTag: 'Straight Back',
     aspect: 'portrait',
-    zoom: 1.15,
-    focus: '50% 50%',
+    zoom: 1.65,
+    focus: '51% 63%',
     serviceId: 'sb-4',
   },
   {
@@ -83,8 +89,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Dutch Braids",
     styleTag: 'Dutch Braids',
     aspect: 'portrait',
-    zoom: 1.6,
-    focus: '42% 44%',
+    zoom: 2.0,
+    focus: '33% 57%',
     serviceId: 'wash-dutch',
   },
   {
@@ -94,8 +100,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Cross Over Design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    zoom: 1.4,
-    focus: '50% 46%',
+    zoom: 1.76,
+    focus: '50% 53%',
     serviceId: 'straight-back',
   },
   {
@@ -105,6 +111,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['10%', '10%'],
     serviceId: 'curls',
   },
   {
@@ -114,8 +121,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Swirl Design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    zoom: 1.45,
-    focus: '49% 46%',
+    zoom: 1.8,
+    focus: '56% 62%',
     serviceId: 'straight-back',
   },
   {
@@ -125,6 +132,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curl Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['15%', '15%'],
     serviceId: 'curls',
   },
   {
@@ -134,8 +142,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Zig Zag Design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    zoom: 1.6,
-    focus: '46% 46%',
+    zoom: 2.0,
+    focus: '46% 54%',
     serviceId: 'straight-back',
   },
   {
@@ -145,6 +153,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['10%', '15%'],
     serviceId: 'curls',
   },
   {
@@ -154,6 +163,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['35%', '35%'],
     serviceId: 'curls',
   },
   {
@@ -163,8 +173,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "6 Straight Back Cornrows",
     styleTag: 'Straight Back',
     aspect: 'portrait',
-    zoom: 1.5,
-    focus: '49% 54%',
+    zoom: 2.0,
+    focus: '49% 66%',
     serviceId: 'sb-6',
   },
   {
@@ -174,8 +184,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4 straight back cornrows",
     styleTag: 'Straight Back',
     aspect: 'portrait',
-    zoom: 1.6,
-    focus: '52% 52%',
+    zoom: 2.0,
+    focus: '50% 60%',
     serviceId: 'straight-back',
   },
   {
@@ -185,8 +195,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Dutch braids",
     styleTag: 'Dutch Braids',
     aspect: 'square',
-    zoom: 1.25,
-    focus: '49% 42%',
+    zoom: 1.67,
+    focus: '51% 43%',
     serviceId: 'wash-dutch',
   },
   {
@@ -196,6 +206,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['35%', '15%'],
     serviceId: 'curls',
   },
   {
@@ -205,6 +216,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['10%', '10%'],
     serviceId: 'curls',
   },
   {
@@ -214,8 +226,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4–6 Half Cornrows",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
-    zoom: 1.55,
-    focus: '51% 47%',
+    zoom: 1.8,
+    focus: '39% 55%',
     serviceId: 'half-4-6',
   },
   {
@@ -225,8 +237,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "8–10 Half Cornrows",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
-    zoom: 1.15,
-    focus: '52% 45%',
+    zoom: 1.33,
+    focus: '67% 61%',
     serviceId: 'half-8-10',
   },
   {
@@ -236,8 +248,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "8 Straight Back Cornrows",
     styleTag: 'Straight Back',
     aspect: 'portrait',
-    zoom: 1.45,
-    focus: '40% 46%',
+    zoom: 1.76,
+    focus: '39% 61%',
     serviceId: 'sb-8',
   },
   {
@@ -247,6 +259,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['45%', '20%'],
     serviceId: 'wash-n-go',
   },
   {
@@ -256,8 +269,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Swirl Design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    zoom: 1.25,
-    focus: '52% 52%',
+    zoom: 1.57,
+    focus: '55% 75%',
     serviceId: 'straight-back',
   },
   {
@@ -267,6 +280,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Silk Press",
     styleTag: 'Silk Press',
     aspect: 'portrait',
+    zoom: 1.26,
+    focus: '100% 95%',
     serviceId: 'silk-press',
   },
   {
@@ -276,6 +291,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['25%', '5%'],
     serviceId: 'curls',
   },
   {
@@ -285,8 +301,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Pop Smoke design",
     styleTag: 'Designs',
     aspect: 'portrait',
-    zoom: 1.6,
-    focus: '48% 42%',
+    zoom: 2.14,
+    focus: '48% 46%',
     serviceId: 'straight-back',
   },
   {
@@ -296,6 +312,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Curly Transformation",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['20%', '65%'],
     serviceId: 'curls',
   },
   {
@@ -305,6 +322,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Honey-Blonde Curl Definition — Before & After",
     styleTag: 'Curl Transformation',
     aspect: 'portrait',
+    halves: ['45%', '65%'],
     serviceId: 'curls',
   },
   {
@@ -314,8 +332,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "4–6 Half Cornrows",
     styleTag: 'Half Cornrows',
     aspect: 'portrait',
-    zoom: 1.55,
-    focus: '42% 47%',
+    zoom: 1.8,
+    focus: '26% 60%',
     serviceId: 'half-4-6',
   },
   {
@@ -325,8 +343,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     caption: "Swirl Design",
     styleTag: 'Designs',
     aspect: 'square',
-    zoom: 1.35,
-    focus: '47% 50%',
+    zoom: 1.5,
+    focus: '44% 48%',
     serviceId: 'straight-back',
   },
 ];
@@ -505,6 +523,25 @@ function GalleryCard({
               </div>
             </div>
           </>
+        ) : item.halves ? (
+          <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
+            {item.halves.map((top, i) => (
+              <div key={i} className="relative h-1/2 overflow-hidden">
+                <div
+                  className="absolute inset-x-0 aspect-[9/8] min-h-full overflow-hidden"
+                  style={{ top, transform: `translateY(-${top})` }}
+                >
+                  <img
+                    src={item.src}
+                    alt={i === 0 ? item.caption : ''}
+                    className="absolute left-0 w-full h-[200%] max-w-none object-cover"
+                    style={{ top: i === 0 ? 0 : '-100%' }}
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="w-full h-full" style={{ transform: item.zoom && `scale(${item.zoom})`, transformOrigin: item.focus }}>
             <img

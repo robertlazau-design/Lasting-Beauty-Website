@@ -185,7 +185,7 @@ export const braidTypes: BraidTypeInfo[] = [
     tagline: 'Two braids close to the scalp, with gentle tension. Perfect for tender heads.',
     description:
       'Dutch braids are a classic protective hairstyle with 2 braids, braided close to the scalp. They are perfect for tender heads, with just the right amount of tension, not too tight or too loose. This service includes a shampoo and condition.',
-    image: '/gallery/look-08.jpg',
+    image: '/services/dutch-braids.webp',
   },
   {
     id: 'cornrows',
@@ -194,7 +194,7 @@ export const braidTypes: BraidTypeInfo[] = [
     tagline: `Tighter braids close to the scalp, braided straight back${DESIGNS_OPEN ? ' or a design' : ''}.`,
     description:
       'Cornrows are a versatile style braided close to the scalp, straight back. This service includes a shampoo, conditioning, and blow-dry.',
-    image: '/gallery/look-07.jpg',
+    image: '/services/cornrows.webp',
   },
 ];
 
@@ -216,7 +216,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     tagline: 'Cornrows all over, straight back.',
     description:
       'Cornrows are a versatile style braided close to the scalp, straight back. This service includes a shampoo, conditioning, and blow-dry.',
-    image: '/gallery/look-28.jpg',
+    image: '/services/full-head.webp',
     countQuestion: 'How many braids are we doing?',
     counts: [
       { id: '4', label: '4 braids' },
@@ -230,7 +230,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     tagline: 'Up to 10 cornrows on half your head, the rest left out natural.',
     description:
       'Half cornrows feature straight back braids, while the rest of your hair is left out and styled in its natural state. This service includes a shampoo and condition.',
-    image: '/gallery/look-27.jpg',
+    image: '/services/half-cornrows.webp',
     countQuestion: 'How many braids?',
     counts: [
       { id: '4-6', label: '4 - 6 braids' },
@@ -243,6 +243,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
     tagline: 'Cornrows on one half, individual braids on the other.',
     description:
       'Cornrows braided on half the head, and individual braids with box-style parting on the other half. This service includes a shampoo and condition.',
+    image: '/services/half-cornrows-singles.webp',
     countQuestion: 'What size would you like your single braids?',
     counts: [
       { id: 'smedium', label: 'Smedium singles', hint: 'Between small and medium' },
@@ -299,7 +300,8 @@ export const silkPressInfo = {
   name: 'Silk Press',
   description:
     "Your appointment begins with a thorough consultation to assess the health of your hair and see what needs to be cut to maintain healthy ends. From there, we start with a detoxifying wash and conditioning treatment, followed by a pre-stretch blow-dry and your silk press. Once your hair is pressed, we set it under the dryer with a cool shot before your haircut. After your cut, you'll have the option to finish with loose, beachy curls for a soft, effortless look.",
-  image: '/gallery/look-31.jpg',
+  /** Shown on the "Yes, beachy curls" tile. */
+  image: '/services/beachy-curls.webp',
 };
 
 // Sides shaved isn't offered here because her sheet has no silk press price for it.
@@ -329,10 +331,10 @@ export const designs: (AddOn & { id: DesignId; image: string; focus: string })[]
 
 /* ── Main choices ── */
 
-export const mainPaths: { id: Path; label: string; tagline: string; image: string; imagePosition?: string }[] = [
-  { id: 'curls', label: 'Curly Cut & Styling', tagline: 'Curly cuts, wash n gos and curl care', image: '/gallery/look-23.jpg', imagePosition: 'bottom' },
-  { id: 'braids', label: 'Braids', tagline: 'Cornrows and Dutch braids, all hair types welcome', image: '/gallery/look-28.jpg' },
-  { id: 'silk', label: 'Silk Press', tagline: 'Sleek & pressed OR beachy curls', image: '/gallery/look-31.jpg' },
+export const mainPaths: { id: Path; label: string; tagline: string; image: string }[] = [
+  { id: 'curls', label: 'Curly Cut & Styling', tagline: 'Curly cuts, wash n gos and curl care', image: '/services/curls.webp' },
+  { id: 'braids', label: 'Braids', tagline: 'Cornrows and Dutch braids, all hair types welcome', image: '/services/braids.webp' },
+  { id: 'silk', label: 'Silk Press', tagline: 'Sleek & pressed OR beachy curls', image: '/services/silk-press.webp' },
 ];
 
 /* ── Resolving answers to a booking ── */
