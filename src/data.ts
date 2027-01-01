@@ -252,7 +252,8 @@ export const cornrowStyles: CornrowStyleInfo[] = [
 
 // ASK MARISSA: braid prices and times aren't in her Dec 22 notes. These are the site's numbers,
 // and GlossGenius now matches them. Thick hair prices came on Jan 1 2027: Dutch braids from Robert,
-// full head cornrows from Marissa. Half cornrows don't have any yet.
+// cornrows from Marissa.
+// ASK MARISSA: large singles for thin - medium hair cost the same as for thick, and more than smedium ones.
 // To give thick hair its own price, add `thick: { ...same fields }` next to `thinMed`.
 const BRAID_DEPOSIT = 75;
 const DUTCH_DEPOSIT = 30;
@@ -262,7 +263,7 @@ const dutchBraids: ByThickness = {
   thick: { name: 'Wash & Dutch Braids', price: 75, minutes: 60, deposit: DUTCH_DEPOSIT, bookingUrl: gg('1000f-9441d7be-c297-4833-9ae4-bc34bdf7ae44') },
 };
 
-// Thick hair full head cornrows use the thin - medium links for now, so GlossGenius still shows the lower
+// Thick hair cornrows use the thin - medium links for now, so GlossGenius still shows the lower
 // price and shorter time. Swap in their own links when Marissa has added them there.
 const cornrowPrices: Record<CornrowStyle, Record<string, ByThickness>> = {
   full: {
@@ -282,17 +283,21 @@ const cornrowPrices: Record<CornrowStyle, Record<string, ByThickness>> = {
   half: {
     '4-6': {
       thinMed: { name: '4-6 Half Cornrows', price: 187, minutes: 150, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4e70da91-9313-4a77-8295-3d3ee0b45844') },
+      thick: { name: '4-6 Half Cornrows', price: 225, minutes: 180, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-4e70da91-9313-4a77-8295-3d3ee0b45844') },
     },
     '8-10': {
       thinMed: { name: '8-10 Half Cornrows', price: 262, minutes: 210, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-44e4a4b2-f9a8-40cf-bf63-fa12c5ca416e') },
+      thick: { name: '8-10 Half Cornrows', price: 262, minutes: 240, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-44e4a4b2-f9a8-40cf-bf63-fa12c5ca416e') },
     },
   },
   singles: {
     smedium: {
       thinMed: { name: '6 Half Cornrows > Smedium Singles', price: 300, minutes: 240, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-a657f1a0-ac9f-47f4-8a26-19c08a1522e8') },
+      thick: { name: '6 Half Cornrows > Smedium Singles', price: 375, minutes: 300, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-a657f1a0-ac9f-47f4-8a26-19c08a1522e8') },
     },
     large: {
       thinMed: { name: '6 Half Cornrows > Large Singles', price: 337, minutes: 270, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-3ae1d673-3db3-48ad-9ed8-21b8e9c213aa') },
+      thick: { name: '6 Half Cornrows > Large Singles', price: 337, minutes: 270, deposit: BRAID_DEPOSIT, bookingUrl: gg('1000f-3ae1d673-3db3-48ad-9ed8-21b8e9c213aa') },
     },
   },
 };
