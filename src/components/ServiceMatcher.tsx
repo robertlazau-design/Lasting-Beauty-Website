@@ -218,9 +218,6 @@ function Strands({ n }: { n: number }) {
   );
 }
 
-/** "Thin - Medium" on a tile, "thin to medium hair" in a sentence. */
-const hairWords = (label: string) => `${label.replace(' - ', ' to ')} hair`;
-
 const THICKNESS: { id: Thickness; label: string; sub: string; icon: ReactNode }[] = [
   {
     id: 'thinMed',
@@ -352,13 +349,14 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
         const bookable = (id: CurlService) =>
           THICKNESS.flatMap((t) => {
             const r = resolve({ path: 'curls', curlService: id, thickness: t.id });
-            return r ? [{ label: t.label, price: r.service.price }] : [];
+            return r ? [r.service.price] : [];
           });
         const options = curlServices.filter((s) => !answers.visit || s.visits.includes(answers.visit));
         const priceLine = (id: CurlService) => {
-          const found = bookable(id);
-          if (!found.length) return undefined;
-          return found.length === 1 ? `${money(found[0].price)} · ${hairWords(found[0].label)}` : `From ${money(Math.min(...found.map((f) => f.price)))}`;
+          const prices = bookable(id);
+          if (!prices.length) return undefined;
+          // No hair type here, at Marissa's request: the next step asks about it.
+          return prices.length === 1 ? money(prices[0]) : `From ${money(Math.min(...prices))}`;
         };
         return (
           <>
