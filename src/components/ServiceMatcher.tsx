@@ -358,7 +358,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
                   sub={o.sub}
                   meta={showPrices ? o.price : undefined}
                   icon={o.icon}
-                  comingSoon={answers.path !== 'braids' && !o.price}
+                  comingSoon={answers.braidType !== 'cornrows' && !o.price}
                 />
               ))}
             </div>

@@ -256,7 +256,7 @@ export const cornrowStyles: CornrowStyleInfo[] = [
 ];
 
 // ASK MARISSA: braid prices and times aren't in her Dec 22 notes. These are the site's numbers,
-// and GlossGenius now matches them.
+// and GlossGenius now matches them. Dutch braids for thick hair came from Robert, Jan 1 2027.
 // To give thick hair its own price, add `thick: { ...same fields }` next to `thinMed`.
 const BRAID_DEPOSIT = 75;
 const DUTCH_DEPOSIT = 30;
@@ -265,6 +265,7 @@ const DUTCH_DEPOSIT = 30;
 // linking to a GlossGenius service for Dutch braids plus the mask ($75, 1h, with the prices below).
 const dutchBraids: ByThickness = {
   thinMed: { name: 'Wash & Dutch Braids', price: 55, minutes: 45, deposit: DUTCH_DEPOSIT, bookingUrl: gg('1000f-6b9ffbe8-58eb-420e-ad8d-65f37b0087b3') },
+  thick: { name: 'Wash & Dutch Braids', price: 75, minutes: 60, deposit: DUTCH_DEPOSIT, bookingUrl: gg('1000f-9441d7be-c297-4833-9ae4-bc34bdf7ae44') },
 };
 
 const cornrowPrices: Record<CornrowStyle, Record<string, ByThickness>> = {
@@ -379,8 +380,10 @@ function findService(a: Answers): Resolved | null {
   }
 
   if (a.path === 'braids' && a.braidType === 'dutch' && a.thickness) {
+    const service = forHair(dutchBraids, a.thickness);
+    if (!service.bookingUrl) return null;
     return {
-      service: forHair(dutchBraids, a.thickness),
+      service,
       detail: [],
       description: braidTypes[0].description,
       addOns,
