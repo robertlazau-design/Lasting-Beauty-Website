@@ -1,6 +1,10 @@
 import { motion } from 'motion/react';
+import { HERO_PHOTO } from '../photos';
 
 export function Hero() {
+  // Over the photo the words go light and sit low, clear of her face.
+  const ink = HERO_PHOTO ? 'text-[#f5efe9]' : 'text-[#332f2c]';
+
   const scrollToServices = () => {
     const el = document.getElementById('services');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -9,8 +13,134 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className={`relative min-h-screen flex justify-center overflow-hidden ${HERO_PHOTO ? 'lg:min-h-[max(100vh,50vw)] items-end bg-[#e4e2e3]' : 'items-center'}`}
     >
+      {HERO_PHOTO ? <PhotoBackground /> : <PlainBackground />}
+
+      {/* Hero content */}
+      <div className={`relative z-10 text-center px-6 mx-auto flex flex-col items-center ${HERO_PHOTO ? 'w-full pb-12 sm:pb-14' : 'max-w-3xl'}`}>
+        {HERO_PHOTO && <LetteringFade />}
+
+        {/* Decorative line */}
+        {!HERO_PHOTO && (
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="w-20 h-[1px] bg-[#8c7768] mb-8"
+          />
+        )}
+
+        {/* Main heading */}
+        <h1 className="flex flex-col items-center">
+          <span className={HERO_PHOTO ? 'flex flex-col lg:flex-row items-center lg:items-baseline lg:gap-6' : 'contents'}>
+            <motion.span
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className={`block font-serif text-6xl sm:text-7xl tracking-[0.1em] leading-none ${ink} ${HERO_PHOTO ? 'lg:text-[min(8rem,13vh)]' : 'md:text-8xl lg:text-9xl mb-1'}`}
+            >
+              LASTING
+            </motion.span>{' '}
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className={`block font-script text-6xl sm:text-7xl rotate-[-2deg] tracking-wide ${HERO_PHOTO ? 'lg:text-[min(8rem,13vh)] leading-none -mt-1 lg:mt-0 text-[#e5d3c1]' : 'md:text-8xl lg:text-9xl -mt-2 sm:-mt-4 text-[#8c7768]'}`}
+            >
+              Beauty
+            </motion.span>
+          </span>{' '}
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.65 }}
+            className={`block mt-3 font-serif italic text-xl sm:text-2xl tracking-wide ${ink} ${HERO_PHOTO ? '' : 'md:text-3xl'}`}
+          >
+            by Marissa Martin
+          </motion.span>
+        </h1>
+
+        {/* Subtitle */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className={`text-[11px] sm:text-xs uppercase tracking-[0.25em] font-medium max-w-lg leading-relaxed text-balance ${HERO_PHOTO ? 'mt-4 text-[#f5efe9]' : 'mt-6 text-[#6d6259]'}`}
+        >
+          Curls, braids, and silk press for ages 5+
+        </motion.p>
+
+        {/* CTA Button */}
+        <motion.button
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.9 }}
+          onClick={scrollToServices}
+          className={`px-10 py-4 border-2 text-xs uppercase tracking-[0.25em] font-semibold rounded-full transition-all duration-400 active:scale-95 hover:shadow-[0_4px_20px_rgba(51,47,44,0.2)] ${
+            HERO_PHOTO
+              ? 'mt-6 border-[#f5efe9] text-[#f5efe9] hover:bg-[#f5efe9] hover:text-[#332f2c]'
+              : 'mt-10 border-[#332f2c] text-[#332f2c] hover:bg-[#332f2c] hover:text-[#f5efe9]'
+          }`}
+        >
+          Explore Services
+        </motion.button>
+      </div>
+
+      {/* Scroll indicator */}
+      {!HERO_PHOTO && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.3 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-[9px] uppercase tracking-[0.3em] text-[#8c7768] font-medium">Scroll</span>
+          <div className="animate-scroll-indicator">
+            <svg className="w-5 h-5 text-[#8c7768]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </div>
+        </motion.div>
+      )}
+    </section>
+  );
+}
+
+/** Marissa's photo, filling the screen. */
+function PhotoBackground() {
+  return (
+    <img
+      src={HERO_PHOTO}
+      alt="Marissa Martin"
+      fetchPriority="high"
+      className="absolute inset-0 w-full h-full object-cover object-[50%_10%]"
+    />
+  );
+}
+
+/**
+ * Darkens the photo towards the lettering. It's sized from the words, not the screen, and the mask
+ * keeps it off her face where the two meet on short screens. Her face is the exact middle of HERO_PHOTO, so both stay centered.
+ */
+function LetteringFade() {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-x-0 bottom-0 -z-10 top-[calc(-1*var(--lead))] [--lead:clamp(80px,15vh,150px)] [--face-w:19vw] lg:[--face-w:7.5vw]"
+      style={{
+        background:
+          'linear-gradient(to bottom, rgba(38,36,38,0) 0%, rgba(38,36,38,.03) 4%, rgba(38,36,38,.11) 9%, rgba(38,36,38,.25) 14%, rgba(38,36,38,.42) 20%, rgba(38,36,38,.58) 26%, rgba(38,36,38,.71) 34%, rgba(38,36,38,.82) 46%, rgba(38,36,38,.9) 65%, rgba(38,36,38,.95) 100%)',
+        maskImage: 'radial-gradient(ellipse var(--face-w) calc(var(--lead) * 1.05) at 50% 0, rgba(0,0,0,.2) 45%, #000 100%)',
+      }}
+    />
+  );
+}
+
+/** Soft cream backdrop, used until there's a photo. */
+function PlainBackground() {
+  return (
+    <>
       {/* Layered gradient background */}
       <div className="absolute inset-0">
         {/* Base warm gradient */}
@@ -58,81 +188,6 @@ export function Hero() {
         transition={{ duration: 2, delay: 0.9 }}
         className="absolute top-[25%] left-[15%] w-24 h-[1px] bg-gradient-to-r from-transparent via-[#8c7768] to-transparent hidden lg:block"
       />
-
-      {/* Hero content */}
-      <div className="relative z-10 text-center px-6 max-w-3xl mx-auto flex flex-col items-center">
-        {/* Decorative line */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="w-20 h-[1px] bg-[#8c7768] mb-8"
-        />
-
-        {/* Main heading */}
-        <h1 className="flex flex-col items-center">
-          <motion.span
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="block font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl tracking-[0.1em] text-[#332f2c] leading-none mb-1"
-          >
-            LASTING
-          </motion.span>{' '}
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="block font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-[#8c7768] -mt-2 sm:-mt-4 rotate-[-2deg] tracking-wide"
-          >
-            Beauty
-          </motion.span>{' '}
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.65 }}
-            className="block mt-3 font-serif italic text-xl sm:text-2xl md:text-3xl text-[#332f2c] tracking-wide"
-          >
-            by Marissa Martin
-          </motion.span>
-        </h1>
-
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="mt-6 text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#6d6259] font-medium max-w-lg leading-relaxed"
-        >
-          Precision braids, clean parts & healthy hair transformations in Happy Valley, OR — for ages 5+
-        </motion.p>
-
-        {/* CTA Button */}
-        <motion.button
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.9 }}
-          onClick={scrollToServices}
-          className="mt-10 px-10 py-4 border-2 border-[#332f2c] text-[#332f2c] text-xs uppercase tracking-[0.25em] font-semibold rounded-full hover:bg-[#332f2c] hover:text-[#f5efe9] transition-all duration-400 active:scale-95 hover:shadow-[0_4px_20px_rgba(51,47,44,0.2)]"
-        >
-          Explore Services
-        </motion.button>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.3 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-[9px] uppercase tracking-[0.3em] text-[#8c7768] font-medium">Scroll</span>
-        <div className="animate-scroll-indicator">
-          <svg className="w-5 h-5 text-[#8c7768]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </div>
-      </motion.div>
-    </section>
+    </>
   );
 }

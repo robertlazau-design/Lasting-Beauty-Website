@@ -1,11 +1,16 @@
+import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, ExternalLink, MessageSquare, Mail } from 'lucide-react';
 import { FacebookLink } from './FacebookLink';
 import { PHONE_DISPLAY, SMS_URL, EMAIL } from '../contact';
 
 export function Footer() {
+  const navigate = useNavigate();
+
+  /** Scrolls to a home page section, going back to the home page first if we're on another one. */
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else navigate(`/?scrollTo=${id}`);
   };
 
   return (
@@ -103,11 +108,10 @@ export function Footer() {
             <h4 className="text-[10px] uppercase tracking-[0.25em] font-semibold text-[#f5efe9] mb-6">Quick Links</h4>
             <ul className="space-y-3">
               {[
-                { label: 'Our Services', target: 'services' },
+                { label: 'My Services', target: 'services' },
                 { label: 'Book Appointment', target: 'services' },
                 { label: 'Requirements', target: 'info-section' },
                 { label: 'Cancellation Policy', target: 'info-section' },
-                { label: 'About Us', target: 'why-section' },
               ].map((link) => (
                 <li key={link.label}>
                   <button
@@ -118,14 +122,16 @@ export function Footer() {
                   </button>
                 </li>
               ))}
-              <li>
-                <a
-                  href="/gallery"
-                  className="text-sm text-[#a3968e] hover:text-[#f5efe9] transition-colors font-light"
-                >
-                  Gallery
-                </a>
-              </li>
+              {[
+                { label: 'About Lasting Beauty', href: '/about' },
+                { label: 'Gallery', href: '/gallery' },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link to={link.href} className="text-sm text-[#a3968e] hover:text-[#f5efe9] transition-colors font-light">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -133,7 +139,7 @@ export function Footer() {
           <div>
             <h4 className="text-[10px] uppercase tracking-[0.25em] font-semibold text-[#f5efe9] mb-6">Book Your Visit</h4>
             <p className="text-sm text-[#a3968e] font-light mb-6 leading-relaxed">
-              Ready for your next look? Use our service matcher to find the perfect style and book your appointment in seconds.
+              Ready for your next look? Use my service matcher to find the perfect style and book your appointment in seconds.
             </p>
             <button
               onClick={() => scrollTo('services')}

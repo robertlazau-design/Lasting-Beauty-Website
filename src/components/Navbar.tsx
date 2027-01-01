@@ -34,7 +34,7 @@ export function Navbar() {
     { label: 'Book Now', target: 'services' },
     { label: 'Policies', target: 'info-section' },
     { label: 'Reviews', target: 'reviews' },
-    { label: 'About', target: 'why-section' },
+    { label: 'About', href: '/about' },
     { label: 'Contact', target: 'footer' },
   ];
 

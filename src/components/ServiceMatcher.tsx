@@ -2,7 +2,7 @@ import { openBooking } from '../lib/openBooking';
 import { PHONE_DISPLAY, SMS_URL, EMAIL } from '../contact';
 import { useState, useEffect, type ReactNode } from 'react';
 import { motion, AnimatePresence, type PanInfo } from 'motion/react';
-import { ChevronRight, ArrowLeft, ArrowRight, Copy, Check, MessageSquare, MapPin, Sparkles, Clock, Scissors } from 'lucide-react';
+import { ChevronRight, ArrowLeft, ArrowRight, Copy, Check, MapPin, Sparkles, Clock, Scissors } from 'lucide-react';
 import {
   type Answers,
   type Thickness,
@@ -24,8 +24,6 @@ interface ServiceMatcherProps {
   targetSelection?: ServiceTargetSelection | null;
   onClearTargetSelection?: () => void;
 }
-
-const INSTAGRAM = 'https://www.instagram.com/braids_by_lastingbeauty/';
 
 type StepId =
   | 'path'
@@ -174,7 +172,7 @@ function Strands({ n }: { n: number }) {
 const THICKNESS: { id: Thickness; label: string; sub: string; icon: ReactNode }[] = [
   {
     id: 'thinMed',
-    label: 'Thin to medium',
+    label: 'Thin - medium',
     sub: 'Your hair has a lighter feel with less overall fullness, or lands in the middle between thin and thick.',
     icon: <Strands n={2} />,
   },
@@ -335,7 +333,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
           <>
             <Question
               title="Tell me about your hair"
-              sub="Not sure? Pick your best guess, or DM me a photo."
+              sub="Not sure? Pick your best guess."
             />
             <div className="flex flex-col gap-3">
               {options.map((t) => {
@@ -538,10 +536,15 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
         {/* What's included */}
         <button
           onClick={() => setShowIncluded((v) => !v)}
-          className="w-full flex items-center justify-between text-left text-sm font-serif text-[#332f2c] py-2 border-t border-[#e5dfd6]"
+          aria-expanded={showIncluded}
+          className="w-full flex items-center gap-3 text-left p-3.5 rounded-2xl bg-[#e9ddd0] hover:bg-[#e3d4c4] border border-[#8c7768] transition-colors"
         >
-          <span>What's included</span>
-          <ChevronRight className={`w-4 h-4 text-[#8c7768] transition-transform ${showIncluded ? 'rotate-90' : ''}`} />
+          <span className="w-9 h-9 rounded-full bg-[#8c7768] text-white flex items-center justify-center shrink-0">
+            <Sparkles className="w-4 h-4" />
+          </span>
+          <span className="flex-1 font-serif text-lg font-semibold text-[#332f2c] leading-tight">What's included</span>
+          <span className="hidden sm:inline text-[10px] uppercase tracking-wider font-semibold text-[#5f5046]">{showIncluded ? 'Hide' : 'See details'}</span>
+          <ChevronRight className={`w-4 h-4 text-[#5f5046] transition-transform ${showIncluded ? '-rotate-90' : 'rotate-90'}`} />
         </button>
         <AnimatePresence initial={false}>
           {showIncluded && (
@@ -549,9 +552,9 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="text-xs leading-relaxed text-[#6d6259] overflow-hidden pb-3"
+              className="text-sm leading-relaxed text-[#6d6259] overflow-hidden px-1"
             >
-              {description}
+              <span className="block pt-3">{description}</span>
             </motion.p>
           )}
         </AnimatePresence>
@@ -689,17 +692,6 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
                 <p className="font-script text-2xl text-[#8c7768] mb-1 leading-none">{reaction}</p>
               )}
               {renderStep()}
-              {step !== 'card' && (
-                <a
-                  href={INSTAGRAM}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-[0.15em] font-semibold text-[#a3968e] hover:text-[#332f2c] transition-colors"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  Not sure? DM me on Instagram
-                </a>
-              )}
             </motion.div>
           </AnimatePresence>
         </motion.div>

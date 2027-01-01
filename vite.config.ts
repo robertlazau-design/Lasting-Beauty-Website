@@ -9,8 +9,8 @@ export default defineConfig(() => {
     build: {
       rollupOptions: {
         // One HTML file per page, so each has its own title and share preview
-        // and /gallery opens directly. A new route needs its own file here.
-        input: ['index.html', 'gallery.html'],
+        // and /gallery and /about open directly. A new route needs its own file here.
+        input: ['index.html', 'gallery.html', 'about.html'],
       },
     },
     resolve: {

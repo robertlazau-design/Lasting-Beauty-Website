@@ -178,13 +178,13 @@ const faqItems = [
     ),
   },
   {
-    // ASK MARISSA: she added this question without an answer. This one comes from her service list.
+    // ASK MARISSA: she's sending someone to recommend. Add them with <Recommended handle="..." /> like the answers below.
     question: 'Do you offer any twisting styles?',
-    answer: 'Not at this time. My braided services are Dutch braids, cornrows, and half cornrows.',
+    answer: 'No.',
   },
   {
-    question: 'Do you braid kids hair?',
-    answer: 'Yes, ages 5 and up.',
+    question: 'Do you service kids ages 5+?',
+    answer: 'Yes.',
   },
   {
     question: 'Is there specific pricing for kids?',
@@ -196,7 +196,7 @@ const faqItems = [
   },
   {
     question: 'Do you offer cuts / curly cuts?',
-    answer: 'Yes. A curly cut is part of the New Client and Returning Client Curly Experience, and returning clients can book a Dry Cut for a quick refresh.',
+    answer: 'Yes.',
   },
   {
     question: 'Do you offer locs, sew-ins, or wig installs?',
@@ -315,7 +315,7 @@ export function InfoSection() {
                 Please arrive with <span className="font-medium text-[#332f2c]">detangled hair</span>. If it isn't detangled, I won't have enough time for your service, and we'll need to reschedule with a 50% charge to your remaining balance after the deposit.
               </RequirementBullet>
               <RequirementBullet>
-                For <span className="font-medium text-[#332f2c]">curly cuts and the curly experience</span>, come with clean hair, air-dried or diffused, worn down in its natural state. Please don't stretch it or put it in a ponytail, bun or braid beforehand.
+                For <span className="font-medium text-[#332f2c]">curly cuts, the Curly Transformation and the Curly Experience</span>, come with clean hair, air-dried or diffused, worn down in its natural state. Please don't stretch it or put it in a ponytail, bun or braid beforehand.
               </RequirementBullet>
               <RequirementBullet>
                 For <span className="font-medium text-[#332f2c]">braiding services</span>, hair must be 4 inches or longer. Arrive with it down, or in a bun, ponytail or 3-strand braid. No other styles (cornrows, twists, singles, etc.).

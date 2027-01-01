@@ -6,7 +6,6 @@ import { Hero } from './components/Hero';
 import { ServiceMatcher, ServiceTargetSelection } from './components/ServiceMatcher';
 import { InfoSection } from './components/InfoSection';
 import { ReviewsSection } from './components/ReviewsSection';
-import { WhySection } from './components/WhySection';
 import { Footer } from './components/Footer';
 import { StickyBookingBar } from './components/StickyBookingBar';
 
@@ -16,7 +15,7 @@ export default function App() {
   const [targetSelection, setTargetSelection] = useState<ServiceTargetSelection | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  /* Tab title when coming back from the gallery (index.html sets it on a fresh load) */
+  /* Tab title when coming back from another page (index.html sets it on a fresh load) */
   useEffect(() => {
     document.title = 'Lasting Beauty by Marissa Martin | Curls, Braids & Silk Press';
   }, []);
@@ -105,9 +104,6 @@ export default function App() {
 
       {/* Client Reviews Carousel with Deep-Linking */}
       <ReviewsSection onSelectService={handleSelectReviewService} />
-
-      {/* Why Section */}
-      <WhySection />
 
       {/* Footer */}
       <Footer />
