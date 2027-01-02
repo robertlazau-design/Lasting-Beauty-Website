@@ -108,30 +108,32 @@ export function Hero() {
 }
 
 /** Marissa's photo, filling the screen. */
+/** On phones the photo sits a little to the right, so the whole diffuser shows. */
 function PhotoBackground() {
   return (
     <img
       src={HERO_PHOTO}
       alt="Marissa Martin"
       fetchPriority="high"
-      className="absolute inset-0 w-full h-full object-cover object-[50%_10%]"
+      className="absolute inset-0 w-full h-full object-cover object-[43.5%_10%] sm:object-[50%_10%]"
     />
   );
 }
 
 /**
  * Darkens the photo towards the lettering. It's sized from the words, not the screen, and the mask
- * keeps it off her face where the two meet on short screens. Her face is the exact middle of HERO_PHOTO, so both stay centered.
+ * keeps it off her face where the two meet on short screens. Her face is the exact middle of HERO_PHOTO, so both stay centered,
+ * except on phones, where the photo sits a little to the right and --face-x follows her face.
  */
 function LetteringFade() {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-x-0 bottom-0 -z-10 top-[calc(-1*var(--lead))] [--lead:clamp(80px,15vh,150px)] [--face-w:19vw] lg:[--face-w:7.5vw]"
+      className="absolute inset-x-0 bottom-0 -z-10 top-[calc(-1*var(--lead))] [--lead:clamp(80px,15vh,150px)] [--face-w:19vw] lg:[--face-w:7.5vw] [--face-x:62%] sm:[--face-x:50%]"
       style={{
         background:
           'linear-gradient(to bottom, rgba(38,36,38,0) 0%, rgba(38,36,38,.03) 4%, rgba(38,36,38,.11) 9%, rgba(38,36,38,.25) 14%, rgba(38,36,38,.42) 20%, rgba(38,36,38,.58) 26%, rgba(38,36,38,.71) 34%, rgba(38,36,38,.82) 46%, rgba(38,36,38,.9) 65%, rgba(38,36,38,.95) 100%)',
-        maskImage: 'radial-gradient(ellipse var(--face-w) calc(var(--lead) * 1.05) at 50% 0, rgba(0,0,0,.2) 45%, #000 100%)',
+        maskImage: 'radial-gradient(ellipse var(--face-w) calc(var(--lead) * 1.05) at var(--face-x) 0, rgba(0,0,0,.2) 45%, #000 100%)',
       }}
     />
   );
