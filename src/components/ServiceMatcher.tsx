@@ -80,7 +80,6 @@ function isAnswered(step: StepId, a: Answers): boolean {
 function reactionFor(prev: Answers, next: Answers): string | undefined {
   if (!prev.visit && next.visit === 'new') return 'Welcome!';
   if (!prev.visit && next.visit === 'returning') return 'So good to see you again!';
-  if (prev.curlService === undefined && next.curlService) return 'Good choice.';
   return undefined;
 }
 
@@ -103,6 +102,7 @@ function Choice({
   sub,
   meta,
   image,
+  tallImage,
   icon,
   comingSoon,
 }: {
@@ -111,6 +111,8 @@ function Choice({
   sub?: string;
   meta?: string;
   image?: string;
+  /** A taller photo, for faces that don't fit in a square. */
+  tallImage?: boolean;
   icon?: ReactNode;
   /** Faded, can't be picked, and says "Coming soon" instead of a price. */
   comingSoon?: boolean;
@@ -133,7 +135,7 @@ function Choice({
           src={image}
           alt=""
           loading="lazy"
-          className={`w-28 sm:w-40 aspect-square self-stretch object-cover shrink-0 bg-[#f5efe9] ${faded}`}
+          className={`w-28 sm:w-40 ${tallImage ? 'aspect-[4/5]' : 'aspect-square'} self-stretch object-cover shrink-0 bg-[#f5efe9] ${faded}`}
         />
       ) : icon ? (
         <div className={`w-12 h-12 rounded-xl bg-[#f5efe9] flex items-center justify-center shrink-0 text-[#8c7768] ${faded}`}>{icon}</div>
@@ -414,7 +416,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
             <Question title="Are you looking for cornrows or Dutch braids?" sub="I braid your natural hair only, no added hair. All hair types are welcome." />
             <div className="flex flex-col gap-3">
               {braidTypes.map((b) => (
-                <Choice key={b.id} onClick={() => answer({ braidType: b.id })} title={b.name} sub={b.tagline} image={b.image} />
+                <Choice key={b.id} onClick={() => answer({ braidType: b.id })} title={b.name} sub={b.tagline} image={b.image} tallImage />
               ))}
             </div>
           </>
@@ -511,7 +513,7 @@ export function ServiceMatcher({ targetSelection, onClearTargetSelection }: Serv
             <Question title="Want me to finish with loose, beachy curls?" sub="For a soft, effortless look after your press." />
             <div className="flex flex-col gap-3">
               <Choice onClick={() => answer({ beachy: true })} title="Yes, beachy curls" sub="Soft, loose waves" image={silkPressInfo.image} />
-              <Choice onClick={() => answer({ beachy: false })} title="No, keep it sleek" sub="Straight and smooth" icon={<Sparkles className="w-5 h-5" />} />
+              <Choice onClick={() => answer({ beachy: false })} title="No, keep it sleek" sub="Straight and smooth" image="/services/silk-press.webp" />
             </div>
           </>
         );

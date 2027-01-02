@@ -155,9 +155,10 @@ const curlPrices: Record<CurlService, Record<Thickness, Bookable>> = {
   },
   'wash-n-go': {
     thinMed: { name: 'Wash n Go', price: 150, minutes: 105, deposit: 50, bookingUrl: gg('1000f-f57055a4-1a57-4a26-8935-bf6ec74ee60e') },
-    // ASK MARISSA: times for thick and sides shaved.
-    thick: { name: 'Wash n Go', price: 175, deposit: 50 },
-    sides: { name: 'Wash n Go', price: 100, deposit: 50 },
+    // Prices and times from Marissa, Jan 1 2027. GlossGenius only has the thin - medium one so far, so these two
+    // open its calendar. Give each its own link once Marissa adds them there.
+    thick: { name: 'Wash n Go', price: 175, minutes: 135, deposit: 50, bookingUrl: gg('1000f-f57055a4-1a57-4a26-8935-bf6ec74ee60e') },
+    sides: { name: 'Wash n Go', price: 100, minutes: 90, deposit: 50, bookingUrl: gg('1000f-f57055a4-1a57-4a26-8935-bf6ec74ee60e') },
   },
   'dry-cut': {
     // ASK MARISSA: times.
